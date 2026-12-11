@@ -1,0 +1,62 @@
+name: Cargar histórico
+
+# Se lanza a mano (pestaña Actions → "Cargar histórico" → Run workflow).
+# Añade a la base los meses indicados de la Plataforma de Contratación (sin mandar avisos).
+on:
+  workflow_dispatch:
+    inputs:
+      meses:
+        description: "Meses a cargar, separados por espacios (AAAAMM), p. ej.: 202610 202611 202612"
+        required: true
+      fuentes:
+        description: "Fuentes: estatal autonomicas menores"
+        required: true
+        default: "estatal autonomicas menores"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: datos
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  historico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Bajar la base de datos guardada
+        run: |
+          bash scripts/base.sh bajar
+          if [ -f data/obras.db ]; then python -m obras.comprobar data/obras.db --guardar-conteo; fi
+
+      - name: Cargar los meses pedidos
+        env:
+          MESES: ${{ inputs.meses }}
+          FUENTES: ${{ inputs.fuentes }}
+        run: |
+          for mes in $MESES; do
+            [[ "$mes" =~ ^20[0-9]{4}$ ]] || { echo "Mes no válido: $mes (formato AAAAMM)"; exit 1; }
+            for fuente in $FUENTES; do
+              python -m obras.recolectar --fuente "$fuente" --mes "$mes"
+            done
+          done
+
+      - name: Guardar la base de datos (release "datos")
+        run: |
+          python -m obras.comprobar data/obras.db
+          bash scripts/base.sh subir
+
+      - name: Dejar la base en la caché para el bot
+        uses: actions/cache/save@v5
+        with:
+          path: data/obras.db
+          key: obras-db-${{ github.run_id }}

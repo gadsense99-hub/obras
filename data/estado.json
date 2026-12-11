@@ -1,0 +1,25 @@
+{
+  "ultima_ejecucion": "2026-12-09T13:53:10Z",
+  "obras_total": 100683,
+  "obras_por_tipo": {
+    "menor": 31877,
+    "obra": 59995,
+    "proyecto": 8811
+  },
+  "fuentes": {
+    "autonomicas": {
+      "ultimo_dato": "2026-06-30T23:00:12Z",
+      "fuente_actualizada": null
+    },
+    "estatal": {
+      "ultimo_dato": "2026-11-30T19:07:41Z",
+      "fuente_actualizada": null
+    },
+    "menores": {
+      "ultimo_dato": "2026-08-31T18:24:57Z",
+      "fuente_actualizada": null
+    }
+  },
+  "errores_hoy": [],
+  "avisos": []
+}

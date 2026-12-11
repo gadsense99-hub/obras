@@ -1,0 +1,26 @@
+name: Pruebas
+
+# Cada vez que cambia el código, comprueba que el bot sigue entendiendo las preguntas
+# y que las fuentes se leen bien. Si sale en rojo, el último cambio ha roto algo.
+on:
+  push:
+    paths:
+      - "obras/**"
+      - "tests/**"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Ejecutar las pruebas
+        run: python -m unittest discover -s tests -v

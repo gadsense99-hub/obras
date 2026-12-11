@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.env
+notas/
+data/obras.db
+data/obras.db.gz
+data/*.db-journal
+data/*.db-wal
+# Filtros del bot: solo se sube la copia cifrada (data/bot.db.enc)
+data/bot.db
+data/.bot.db.huella
+data/conteo_previo.txt
+# Notas internas de desarrollo (cuentas y pruebas): no van al repositorio público
+CLAUDE.md
+# Web: se genera en cada recogida (los datos solo se publican cifrados)
+_site/
+web-datos/
+# Capturas de otras herramientas: solo de referencia
+Captura*.png

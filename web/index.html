@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff">
+<title>Obras</title>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="vendor/MarkerCluster.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<!-- Pantalla de clave: los datos están cifrados y solo se abren aquí, en el navegador -->
+<section id="cerrojo" class="cerrojo" aria-labelledby="cerrojo-titulo">
+  <form id="form-clave" class="cerrojo-caja" autocomplete="on">
+    <div class="marca" aria-hidden="true"><span class="marca-icono"></span>Obras</div>
+    <div>
+      <h1 id="cerrojo-titulo">Tu buscador de obras</h1>
+      <p class="suave">Escribe tu clave para abrir los datos.</p>
+    </div>
+    <input type="text" name="username" value="obras" autocomplete="username" hidden>
+    <label class="campo">
+      <span>Clave</span>
+      <input id="clave" type="password" autocomplete="current-password" required autofocus>
+    </label>
+    <label class="casilla"><input id="recordar" type="checkbox" checked> Recordar en este dispositivo</label>
+    <button class="boton boton-principal boton-ancho" type="submit" id="abrir">Abrir</button>
+    <p id="cerrojo-estado" class="estado" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<div id="app" class="app" hidden>
+  <header class="cabecera">
+    <div class="cabecera-fila">
+      <div class="marca"><span class="marca-icono"></span>Obras</div>
+      <label class="buscador">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Buscar: hotel, nave, colegio, Ferrovial…" autocomplete="off"
+               aria-label="Buscar por palabras">
+      </label>
+      <nav class="pestanas" aria-label="Vistas">
+        <button type="button" data-vista="lista" class="activa">Lista</button>
+        <button type="button" data-vista="mapa">Mapa</button>
+        <button type="button" data-vista="guardadas">Guardadas <span id="n-guardadas" class="contador" hidden></span></button>
+      </nav>
+    </div>
+
+    <!-- Filtros: en ordenador, una barra de botones que despliegan; en el móvil, una hoja que sube desde abajo -->
+    <div class="barra-filtros">
+      <button class="boton boton-filtros" id="ver-filtros" type="button" aria-controls="filtros">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+        Filtros <span id="n-filtros" class="contador" hidden></span>
+      </button>
+      <div id="filtros" class="filtros" aria-label="Filtros">
+        <div class="hoja-cabecera">
+          <h2>Filtros</h2>
+          <button type="button" class="cerrar-redondo" id="cerrar-filtros" aria-label="Cerrar filtros">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+
+        <div class="grupo" data-grupo="zona">
+          <button type="button" class="filtro-boton" aria-expanded="false">
+            <span class="filtro-nombre">Zona</span><span class="filtro-valor" id="v-zona">Toda España</span>
+          </button>
+          <div class="desplegable">
+            <h3 class="grupo-titulo">¿Dónde?</h3>
+            <input id="lugar" class="entrada" type="text" list="lugares" placeholder="Municipio, provincia o comunidad" autocomplete="off">
+            <datalist id="lugares"></datalist>
+            <p class="ayuda">Con un municipio puedes ampliar la búsqueda alrededor:</p>
+            <div class="opciones" id="radios" role="group" aria-label="Ampliar zona">
+              <button type="button" data-radio="0" class="activa">Solo ahí</button>
+              <button type="button" data-radio="10">+10 km</button>
+              <button type="button" data-radio="25">+25 km</button>
+              <button type="button" data-radio="50">+50 km</button>
+              <button type="button" data-radio="100">+100 km</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grupo" data-grupo="tipo">
+          <button type="button" class="filtro-boton" aria-expanded="false">
+            <span class="filtro-nombre">Tipo</span><span class="filtro-valor" id="v-tipo">Todos</span>
+          </button>
+          <div class="desplegable">
+            <h3 class="grupo-titulo">Tipo de obra</h3>
+            <div class="lista-opciones" id="tipos" role="group" aria-label="Tipo"></div>
+          </div>
+        </div>
+
+        <div class="grupo" data-grupo="importe">
+          <button type="button" class="filtro-boton" aria-expanded="false">
+            <span class="filtro-nombre">Importe</span><span class="filtro-valor" id="v-importe">Cualquiera</span>
+          </button>
+          <div class="desplegable">
+            <h3 class="grupo-titulo">Presupuesto (sin IVA)</h3>
+            <div class="dos">
+              <label class="campo"><span>Desde</span><input id="imp-min" class="entrada" inputmode="numeric" placeholder="0 €"></label>
+              <label class="campo"><span>Hasta</span><input id="imp-max" class="entrada" inputmode="numeric" placeholder="Sin límite"></label>
+            </div>
+            <div class="opciones" id="importes-rapidos" role="group" aria-label="Importes habituales">
+              <button type="button" data-min="0" data-max="40000">Hasta 40.000 €</button>
+              <button type="button" data-min="40000" data-max="500000">40.000 – 500.000 €</button>
+              <button type="button" data-min="500000" data-max="">Más de 500.000 €</button>
+            </div>
+            <label class="casilla"><input id="sin-importe" type="checkbox" checked> Incluir las que no dicen importe</label>
+          </div>
+        </div>
+
+        <div class="grupo" data-grupo="fecha">
+          <button type="button" class="filtro-boton" aria-expanded="false">
+            <span class="filtro-nombre">Fecha</span><span class="filtro-valor" id="v-fecha">Cuando sea</span>
+          </button>
+          <div class="desplegable">
+            <h3 class="grupo-titulo">Publicadas</h3>
+            <div class="opciones" id="fechas" role="group" aria-label="Publicadas">
+              <button type="button" data-dias="0" class="activa">Cuando sea</button>
+              <button type="button" data-dias="7">Última semana</button>
+              <button type="button" data-dias="30">Último mes</button>
+              <button type="button" data-dias="90">3 meses</button>
+            </div>
+            <label class="casilla"><input id="abiertas" type="checkbox"> Solo con plazo de ofertas abierto</label>
+            <label class="casilla"><input id="nuevas" type="checkbox"> Solo nuevas desde mi última visita <span id="n-nuevas" class="suave"></span></label>
+          </div>
+        </div>
+
+        <button type="button" class="enlace borrar" id="borrar-filtros" hidden>Quitar filtros</button>
+        <div class="hoja-pie">
+          <button type="button" class="enlace" id="borrar-filtros-movil">Quitar filtros</button>
+          <button type="button" class="boton boton-principal" id="aplicar-filtros">Ver obras</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenido">
+    <div class="fases-barra" id="fases" role="group" aria-label="Fase de la obra"></div>
+
+    <div class="resumen">
+      <p id="resumen" role="status" aria-live="polite"></p>
+      <label class="orden"><span>Ordenar por</span>
+        <select id="orden">
+          <option value="fecha">Más recientes</option>
+          <option value="importe">Mayor importe</option>
+          <option value="plazo">Plazo más cercano</option>
+          <option value="cerca">Más cerca del lugar</option>
+        </select>
+      </label>
+    </div>
+    <div id="filtro-empresa" class="aviso-empresa" hidden></div>
+
+    <section id="vista-lista" class="vista" aria-label="Lista de obras">
+      <ol id="lista" class="lista"></ol>
+      <button type="button" class="boton boton-mas" id="mas" hidden>Ver más</button>
+    </section>
+    <section id="vista-mapa" class="vista vista-mapa" aria-label="Mapa" hidden>
+      <div id="mapa"></div>
+      <p class="nota">Cada obra se sitúa en el centro de su municipio: las fuentes no dan la dirección exacta.</p>
+    </section>
+    <section id="vista-guardadas" class="vista" aria-label="Obras guardadas" hidden>
+      <div class="opciones" id="estados-guardadas" role="group" aria-label="Estado"></div>
+      <ol id="guardadas" class="lista"></ol>
+      <div id="sin-guardadas" class="vacio">
+        <b>Aún no has guardado ninguna obra.</b>
+        <span>Abre una obra y pulsa «Guardar» para seguirla aquí con su estado y tus notas.</span>
+      </div>
+    </section>
+  </main>
+
+  <div id="velo" class="velo" hidden></div>
+  <aside id="ficha" class="ficha" aria-label="Ficha de la obra" aria-hidden="true">
+    <button type="button" class="cerrar-redondo cerrar-ficha" id="cerrar-ficha" aria-label="Cerrar ficha">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div id="ficha-cuerpo"></div>
+  </aside>
+
+  <footer class="pie">
+    <span id="actualizado"></span>
+    <button type="button" class="enlace" id="salir">Cerrar sesión en este dispositivo</button>
+  </footer>
+</div>
+
+<script src="vendor/leaflet.js"></script>
+<script src="vendor/leaflet.markercluster.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

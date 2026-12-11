@@ -1,0 +1,136 @@
+name: Recoger obras y avisar
+
+on:
+  schedule:
+    - cron: "30 5 * * *"   # cada día a las 05:30 UTC (06:30/07:30 en España)
+    - cron: "30 9 * * *"   # respaldo: solo trabaja si la de la mañana no llegó a hacerse o falló
+    - cron: "30 14 * * *"  # segundo respaldo, igual
+  workflow_dispatch:         # botón "Run workflow" para lanzarlo a mano
+
+permissions:
+  contents: write            # guardar la base (release "datos") y los filtros del bot
+
+concurrency:
+  group: datos               # nunca a la vez que el bot
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  decidir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      hacer: ${{ steps.d.outputs.hacer }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: d
+        env:
+          PROGRAMACION: ${{ github.event.schedule }}
+        run: |
+          # La de las 05:30 y la lanzada a mano siempre trabajan. Las de respaldo, solo si hoy aún no hay
+          # una recogida correcta (GitHub a veces cancela o retrasa mucho las tareas programadas).
+          hacer=si
+          if [ -n "$PROGRAMACION" ] && [ "$PROGRAMACION" != "30 5 * * *" ] && [ -f data/estado.json ]; then
+            hacer=$(python -c 'import json,datetime
+          e = json.load(open("data/estado.json", encoding="utf-8"))
+          hoy = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+          print("no" if str(e.get("ultima_ejecucion", "")).startswith(hoy) and not e.get("errores_hoy") else "si")')
+          fi
+          echo "hacer=$hacer" >> "$GITHUB_OUTPUT"
+          echo "¿Recoger ahora? $hacer"
+
+  recoger:
+    needs: decidir
+    if: needs.decidir.outputs.hacer == 'si'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    outputs:
+      web: ${{ steps.web.outputs.hay }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Bajar la base de datos guardada
+        run: |
+          bash scripts/base.sh bajar
+          if [ -f data/obras.db ]; then python -m obras.comprobar data/obras.db --guardar-conteo; fi
+
+      - name: Recoger obras (Plataforma de Contratación, Madrid, boletines, renovables y prensa)
+        run: python -m obras.recolectar
+
+      - name: Mandar avisos por Telegram
+        continue-on-error: true    # si Telegram falla, la base se guarda igual y los avisos quedan para mañana
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_PERMITIDOS: ${{ secrets.TELEGRAM_PERMITIDOS }}
+        run: |
+          if [ -z "$TELEGRAM_TOKEN" ]; then
+            echo "Sin bot de Telegram (modo solo web): no se mandan avisos. Las novedades se ven en la web."
+            exit 0
+          fi
+          bash scripts/botdb.sh abrir
+          python -m obras.avisar
+
+      - name: Guardar la base de datos (release "datos")
+        run: |
+          python -m obras.comprobar data/obras.db
+          bash scripts/base.sh subir
+
+      - name: Preparar la web privada (datos cifrados con WEB_CLAVE)
+        id: web
+        continue-on-error: true    # si falla, la base y los avisos ya están hechos
+        env:
+          WEB_CLAVE: ${{ secrets.WEB_CLAVE }}
+        run: |
+          if [ -z "$WEB_CLAVE" ]; then
+            echo "No hay secreto WEB_CLAVE: la web no se publica"
+            echo "hay=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          bash scripts/web.sh data/obras.db _site
+          echo "hay=si" >> "$GITHUB_OUTPUT"
+
+      - name: Subir la web
+        if: steps.web.outputs.hay == 'si'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Dejar la base en la caché para el bot
+        uses: actions/cache/save@v5
+        with:
+          path: data/obras.db
+          key: obras-db-${{ github.run_id }}
+
+      - name: Guardar resumen del día y filtros del bot (cifrados)
+        if: always()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+        run: |
+          if [ -f data/bot.db ]; then bash scripts/botdb.sh cerrar; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in data/estado.json data/bot.db.enc; do if [ -f "$f" ]; then git add "$f"; fi; done
+          git diff --cached --quiet && exit 0
+          git commit -m "Resumen diario $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done
+          exit 1
+
+  publicar-web:
+    needs: recoger
+    if: needs.recoger.outputs.web == 'si'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write             # publicar en GitHub Pages
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - id: publicar
+        uses: actions/deploy-pages@v4

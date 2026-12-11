@@ -1,0 +1,9 @@
+# Datos que alguien ha pedido retirar (derecho de oposición / supresión).
+# Una petición por línea. Se aplica sola en la recogida de cada mañana.
+#
+#   - Nombre de persona o empresa (p. ej. Juan Pérez García): se borra cuando aparece como
+#     adjudicataria o promotora, y se quitan las noticias/anuncios cuyo título lo nombre.
+#   - NIF (p. ej. B12345678): igual que el nombre.
+#   - Identificador de una ficha concreta (p. ej. prensa:1a2b3c4d5e6f7a8b): se quita la ficha entera.
+#
+# Las líneas que empiezan por # no cuentan.

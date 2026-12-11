@@ -1,0 +1,63 @@
+name: Contestar al bot
+
+on:
+  # MODO SOLO WEB: el bot de Telegram está apagado. Para encenderlo (después de crear el bot y guardar los secretos
+  # TELEGRAM_TOKEN y TELEGRAM_PERMITIDOS, ver GUIA.md), quitar el "#" de las dos líneas siguientes:
+  # schedule:
+  #   - cron: "*/10 * * * *"  # cada 10 minutos (GitHub a veces se retrasa unos minutos)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: datos
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Recuperar la base de obras (caché)
+        id: cache
+        uses: actions/cache/restore@v5
+        with:
+          path: data/obras.db
+          key: obras-db-ninguna
+          restore-keys: obras-db-
+
+      - name: Bajar la base de obras (si no estaba en caché)
+        if: steps.cache.outputs.cache-matched-key == ''
+        run: bash scripts/base.sh bajar
+
+      - name: Contestar mensajes pendientes
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_PERMITIDOS: ${{ secrets.TELEGRAM_PERMITIDOS }}
+        run: |
+          bash scripts/botdb.sh abrir
+          python -m obras.bot
+
+      - name: Guardar filtros y estado del bot (cifrados)
+        if: always()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+        run: |
+          [ -f data/bot.db ] || exit 0
+          bash scripts/botdb.sh cerrar
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/bot.db.enc
+          git diff --cached --quiet && exit 0
+          git commit -m "Estado del bot"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done
+          exit 1
