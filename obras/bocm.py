@@ -9,7 +9,9 @@ urbanización, planes parciales y especiales...). Después se lee su texto y se 
 """
 from __future__ import annotations
 
+import os
 import re
+import ssl
 import time
 import urllib.error
 import urllib.request
@@ -29,11 +31,17 @@ _ETIQUETA = re.compile(
     r"Plan sectorizaci[oó]n|Iniciativa urban[ií]stic[ao]|Calificaci[oó]n urban[ií]stica)\b")
 
 
+# Certificados intermedios públicos que algunas webs oficiales no envían (p. ej. el BOP de Ciudad Real):
+# Windows los completa solo, pero el Linux de GitHub no. Se añaden a los de siempre; la comprobación sigue entera.
+_CONTEXTO = ssl.create_default_context()
+_CONTEXTO.load_verify_locations(cafile=os.path.join(os.path.dirname(__file__), "datos", "intermedios.pem"))
+
+
 def _leer(url: str, intentos: int = 4) -> bytes | None:
     for i in range(intentos):
         try:
             peticion = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (buscador de obras)"})
-            with urllib.request.urlopen(peticion, timeout=120) as r:
+            with urllib.request.urlopen(peticion, timeout=120, context=_CONTEXTO) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
             if e.code == 404:  # festivo (no hay boletín) o anuncio retirado
