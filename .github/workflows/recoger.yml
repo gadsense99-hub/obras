@@ -60,7 +60,7 @@ jobs:
           if [ -f data/obras.db ]; then python -m obras.comprobar data/obras.db --guardar-conteo; fi
 
       - name: Recoger obras (Plataforma de Contratación, Madrid, boletines, renovables y prensa)
-        run: python -m obras.recolectar
+        run: python -m obras.recolectar --minutos 140   # el trabajo se corta a los 180: margen para guardar
 
       - name: Mandar avisos por Telegram
         continue-on-error: true    # si Telegram falla, la base se guarda igual y los avisos quedan para mañana

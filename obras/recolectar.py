@@ -23,6 +23,13 @@ from . import (boa, boc, bocant, bocm, bocyl, boe, boib, boja, bon, bopa, bopbcn
 SOLAPE_HORAS = 24          # releer un margen hacia atrás por si llegan entradas con retraso
 PAGINAS_PRIMERA_VEZ = 15   # si la base está vacía, cuántas páginas leer como máximo por fuente
 DIAS_FEED_PARADO = 3       # avisar si una fuente no se actualiza en estos días
+# GitHub corta la recogida a las 3 h y entonces se pierde todo el día (base y web). La Plataforma es muy lenta
+# (3-7 min por página): a partir de este momento se deja de leer y lo pendiente queda para la próxima vez.
+FIN = None                 # datetime UTC; lo pone main() con --minutos
+
+
+def _sin_tiempo() -> bool:
+    return FIN is not None and datetime.now(timezone.utc) >= FIN
 
 
 def _menos_horas(marca: str, horas: int) -> str:
@@ -55,6 +62,15 @@ def recolectar_fuente(con, fuente: str, max_paginas: int | None, tmp: str) -> di
     mas_reciente, feed_upd_primero = marca, None
     enlazado = False
     while url and stats["paginas"] < tope:
+        if _sin_tiempo():
+            # sin tiempo: lo leído ya está guardado, pero la marca no avanza y mañana se sigue desde ella
+            print(f"AVISO: [{fuente}] sin tiempo tras {stats['paginas']} páginas; se seguirá en la próxima recogida",
+                  flush=True)
+            if stats["paginas"]:
+                db.guardar_marca(con, fuente, marca, feed_upd_primero)
+                con.commit()
+            stats["feed_actualizado"] = feed_upd_primero
+            return stats
         print(f"  [{fuente}] página {stats['paginas'] + 1}: {url.rsplit('/', 1)[-1]}", flush=True)
         ruta = os.path.join(tmp, f"{fuente}.atom")
         placsp.descargar(url, ruta)
@@ -233,10 +249,14 @@ def main(argv=None) -> int:
     ap.add_argument("--archivo", help="procesar un fichero .atom local")
     ap.add_argument("--dias", type=int, help="BOE, boletines autonómicos y prensa: días hacia atrás a leer (por defecto, desde la última vez)")
     ap.add_argument("--db", default=str(db.RUTA_DB), help="ruta de la base de datos")
+    ap.add_argument("--minutos", type=int, help="dejar de leer pasados estos minutos (lo pendiente, otro día)")
     args = ap.parse_args(argv)
+    global FIN
+    FIN = datetime.now(timezone.utc) + timedelta(minutes=args.minutos) if args.minutos else None
 
     con = db.conectar(args.db)
-    fuentes = args.fuente or (list(placsp.FEEDS) + OTRAS_FUENTES)
+    # La Plataforma, al final: es la lenta y la única que sabe cortar a medias y seguir otro día
+    fuentes = args.fuente or (OTRAS_FUENTES + list(placsp.FEEDS))
     errores, fallidas = 0, []
     with tempfile.TemporaryDirectory() as tmp:
         if args.archivo:
@@ -245,6 +265,9 @@ def main(argv=None) -> int:
             print(f"{args.archivo}: {stats}")
         else:
             for f in fuentes:
+                if _sin_tiempo():
+                    print(f"AVISO: [{f}] no leída por falta de tiempo; se leerá en la próxima recogida", flush=True)
+                    continue
                 try:
                     if f == "madrid":
                         if args.mes:
