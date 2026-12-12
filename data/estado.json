@@ -1,12 +1,12 @@
 {
-  "ultima_ejecucion": "2026-12-12T08:15:17Z",
-  "obras_total": 158509,
+  "ultima_ejecucion": "2026-12-12T22:14:52Z",
+  "obras_total": 158542,
   "obras_por_tipo": {
-    "autorizacion": 19408,
+    "autorizacion": 19414,
     "licencia": 5640,
     "menor": 34035,
-    "noticia": 372,
-    "obra": 60220,
+    "noticia": 392,
+    "obra": 60227,
     "proyecto": 10744,
     "reforma": 28090
   },
@@ -44,7 +44,7 @@
       "fuente_actualizada": null
     },
     "boib": {
-      "ultimo_dato": "2026-12-10T00:00:00Z",
+      "ultimo_dato": "2026-12-12T00:00:00Z",
       "fuente_actualizada": null
     },
     "boja": {
@@ -136,8 +136,8 @@
       "fuente_actualizada": null
     },
     "estatal": {
-      "ultimo_dato": "2026-12-11T19:10:50Z",
-      "fuente_actualizada": "2026-12-11T19:25:53Z"
+      "ultimo_dato": "2026-12-12T18:59:14Z",
+      "fuente_actualizada": "2026-12-12T19:02:34Z"
     },
     "madrid": {
       "ultimo_dato": "2026-11-30T00:00:00Z",
@@ -148,7 +148,7 @@
       "fuente_actualizada": "2026-12-12T02:07:26Z"
     },
     "prensa": {
-      "ultimo_dato": "2026-12-12T07:53:13Z",
+      "ultimo_dato": "2026-12-12T18:15:49Z",
       "fuente_actualizada": null
     },
     "renovables": {
@@ -162,8 +162,7 @@
   },
   "errores_hoy": [
     "bocant: <urlopen error timed out>",
-    "bopa: <urlopen error timed out>",
-    "bon: <urlopen error timed out>"
+    "bopa: <urlopen error timed out>"
   ],
   "avisos": []
 }
