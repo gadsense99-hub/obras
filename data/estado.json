@@ -1,19 +1,19 @@
 {
-  "ultima_ejecucion": "2026-12-11T14:14:42Z",
-  "obras_total": 158125,
+  "ultima_ejecucion": "2026-12-12T08:15:17Z",
+  "obras_total": 158509,
   "obras_por_tipo": {
-    "autorizacion": 19400,
+    "autorizacion": 19408,
     "licencia": 5640,
-    "menor": 33849,
-    "noticia": 345,
-    "obra": 60088,
-    "proyecto": 10713,
+    "menor": 34035,
+    "noticia": 372,
+    "obra": 60220,
+    "proyecto": 10744,
     "reforma": 28090
   },
   "fuentes": {
     "autonomicas": {
       "ultimo_dato": "2026-12-09T14:14:31Z",
-      "fuente_actualizada": "2026-12-11T02:00:27Z"
+      "fuente_actualizada": "2026-12-12T02:00:31Z"
     },
     "boa": {
       "ultimo_dato": "2026-12-11T00:00:00Z",
@@ -36,7 +36,7 @@
       "fuente_actualizada": null
     },
     "boe": {
-      "ultimo_dato": "2026-12-11T00:00:00Z",
+      "ultimo_dato": "2026-12-12T00:00:00Z",
       "fuente_actualizada": null
     },
     "bog": {
@@ -76,11 +76,11 @@
       "fuente_actualizada": null
     },
     "bopcr": {
-      "ultimo_dato": "2026-12-10T00:00:00Z",
+      "ultimo_dato": "2026-12-11T00:00:00Z",
       "fuente_actualizada": null
     },
     "bopcs": {
-      "ultimo_dato": null,
+      "ultimo_dato": "2026-12-12T00:00:00Z",
       "fuente_actualizada": null
     },
     "bopgi": {
@@ -136,19 +136,19 @@
       "fuente_actualizada": null
     },
     "estatal": {
-      "ultimo_dato": "2026-12-10T19:12:55Z",
-      "fuente_actualizada": "2026-12-10T19:30:24Z"
+      "ultimo_dato": "2026-12-11T19:10:50Z",
+      "fuente_actualizada": "2026-12-11T19:25:53Z"
     },
     "madrid": {
       "ultimo_dato": "2026-11-30T00:00:00Z",
       "fuente_actualizada": null
     },
     "menores": {
-      "ultimo_dato": "2026-12-11T01:33:32Z",
-      "fuente_actualizada": "2026-12-11T02:08:12Z"
+      "ultimo_dato": "2026-12-12T01:11:08Z",
+      "fuente_actualizada": "2026-12-12T02:07:26Z"
     },
     "prensa": {
-      "ultimo_dato": "2026-12-11T13:11:00Z",
+      "ultimo_dato": "2026-12-12T07:53:13Z",
       "fuente_actualizada": null
     },
     "renovables": {
@@ -163,7 +163,7 @@
   "errores_hoy": [
     "bocant: <urlopen error timed out>",
     "bopa: <urlopen error timed out>",
-    "bopcr: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>"
+    "bon: <urlopen error timed out>"
   ],
   "avisos": []
 }
