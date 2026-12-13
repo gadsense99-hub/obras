@@ -1,12 +1,12 @@
 {
-  "ultima_ejecucion": "2026-12-13T06:47:02Z",
-  "obras_total": 158595,
+  "ultima_ejecucion": "2026-12-13T20:59:43Z",
+  "obras_total": 158622,
   "obras_por_tipo": {
     "autorizacion": 19414,
     "licencia": 5640,
     "menor": 34075,
-    "noticia": 405,
-    "obra": 60227,
+    "noticia": 420,
+    "obra": 60239,
     "proyecto": 10744,
     "reforma": 28090
   },
@@ -136,8 +136,8 @@
       "fuente_actualizada": null
     },
     "estatal": {
-      "ultimo_dato": "2026-12-12T18:59:14Z",
-      "fuente_actualizada": "2026-12-12T19:02:34Z"
+      "ultimo_dato": "2026-12-13T18:58:49Z",
+      "fuente_actualizada": "2026-12-13T19:03:39Z"
     },
     "madrid": {
       "ultimo_dato": "2026-11-30T00:00:00Z",
@@ -148,7 +148,7 @@
       "fuente_actualizada": "2026-12-13T02:04:37Z"
     },
     "prensa": {
-      "ultimo_dato": "2026-12-13T05:30:00Z",
+      "ultimo_dato": "2026-12-13T20:30:00Z",
       "fuente_actualizada": null
     },
     "renovables": {
@@ -163,9 +163,10 @@
   "errores_hoy": [
     "bocant: <urlopen error timed out>",
     "bopa: <urlopen error timed out>",
-    "bon: <urlopen error timed out>",
-    "bopse: <urlopen error timed out>",
-    "bopba: <urlopen error timed out>"
+    "bon: <urlopen error timed out>"
   ],
-  "avisos": []
+  "avisos": [
+    "No se ha podido leer la fuente «Boletín Oficial de Cantabria (proyectos privados y de los ayuntamientos)» desde el 2026-12-10.",
+    "No se ha podido leer la fuente «Boletín Oficial del Principado de Asturias (proyectos privados y de los ayuntamientos)» desde el 2026-12-10."
+  ]
 }
