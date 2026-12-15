@@ -1,26 +1,26 @@
 {
-  "ultima_ejecucion": "2026-12-15T01:00:45Z",
-  "obras_total": 158863,
+  "ultima_ejecucion": "2026-12-15T08:53:17Z",
+  "obras_total": 159233,
   "obras_por_tipo": {
-    "autorizacion": 19482,
+    "autorizacion": 19530,
     "licencia": 5640,
-    "menor": 34148,
-    "noticia": 491,
-    "obra": 60239,
-    "proyecto": 10773,
+    "menor": 34295,
+    "noticia": 502,
+    "obra": 60376,
+    "proyecto": 10800,
     "reforma": 28090
   },
   "fuentes": {
     "autonomicas": {
       "ultimo_dato": "2026-12-09T14:14:31Z",
-      "fuente_actualizada": "2026-12-14T02:00:56Z"
+      "fuente_actualizada": "2026-12-15T02:00:38Z"
     },
     "boa": {
-      "ultimo_dato": "2026-12-14T00:00:00Z",
+      "ultimo_dato": "2026-12-15T00:00:00Z",
       "fuente_actualizada": null
     },
     "boc": {
-      "ultimo_dato": "2026-12-14T00:00:00Z",
+      "ultimo_dato": "2026-12-15T00:00:00Z",
       "fuente_actualizada": null
     },
     "bocant": {
@@ -32,11 +32,11 @@
       "fuente_actualizada": null
     },
     "bocyl": {
-      "ultimo_dato": "2026-12-11T00:00:00Z",
+      "ultimo_dato": "2026-12-14T00:00:00Z",
       "fuente_actualizada": null
     },
     "boe": {
-      "ultimo_dato": "2026-12-14T00:00:00Z",
+      "ultimo_dato": "2026-12-15T00:00:00Z",
       "fuente_actualizada": null
     },
     "bog": {
@@ -72,7 +72,7 @@
       "fuente_actualizada": null
     },
     "bopco": {
-      "ultimo_dato": "2026-12-10T00:00:00Z",
+      "ultimo_dato": "2026-12-15T00:00:00Z",
       "fuente_actualizada": null
     },
     "bopcr": {
@@ -84,11 +84,11 @@
       "fuente_actualizada": null
     },
     "bopgi": {
-      "ultimo_dato": "2026-12-14T00:00:00Z",
+      "ultimo_dato": "2026-12-15T00:00:00Z",
       "fuente_actualizada": null
     },
     "bopgr": {
-      "ultimo_dato": "2026-12-11T00:00:00Z",
+      "ultimo_dato": "2026-12-15T00:00:00Z",
       "fuente_actualizada": null
     },
     "bopo": {
@@ -96,7 +96,7 @@
       "fuente_actualizada": null
     },
     "bopse": {
-      "ultimo_dato": "2026-12-14T00:00:00Z",
+      "ultimo_dato": "2026-12-15T00:00:00Z",
       "fuente_actualizada": null
     },
     "boptgn": {
@@ -104,7 +104,7 @@
       "fuente_actualizada": null
     },
     "bopv": {
-      "ultimo_dato": "2026-12-10T00:00:00Z",
+      "ultimo_dato": "2026-12-14T00:00:00Z",
       "fuente_actualizada": null
     },
     "botha": {
@@ -116,39 +116,39 @@
       "fuente_actualizada": null
     },
     "docm": {
-      "ultimo_dato": "2026-12-14T00:00:00Z",
+      "ultimo_dato": "2026-12-15T00:00:00Z",
       "fuente_actualizada": null
     },
     "doe": {
-      "ultimo_dato": "2026-12-14T00:00:00Z",
+      "ultimo_dato": "2026-12-15T00:00:00Z",
       "fuente_actualizada": null
     },
     "dog": {
-      "ultimo_dato": "2026-12-11T00:00:00Z",
+      "ultimo_dato": "2026-12-15T00:00:00Z",
       "fuente_actualizada": null
     },
     "dogc": {
-      "ultimo_dato": "2026-12-14T00:00:00Z",
+      "ultimo_dato": "2026-12-15T00:00:00Z",
       "fuente_actualizada": null
     },
     "dogv": {
-      "ultimo_dato": "2026-12-14T00:00:00Z",
+      "ultimo_dato": "2026-12-15T00:00:00Z",
       "fuente_actualizada": null
     },
     "estatal": {
-      "ultimo_dato": "2026-12-13T18:58:49Z",
-      "fuente_actualizada": "2026-12-13T19:03:39Z"
+      "ultimo_dato": "2026-12-14T19:09:30Z",
+      "fuente_actualizada": "2026-12-14T19:18:15Z"
     },
     "madrid": {
       "ultimo_dato": "2026-11-30T00:00:00Z",
       "fuente_actualizada": null
     },
     "menores": {
-      "ultimo_dato": "2026-12-14T01:18:01Z",
-      "fuente_actualizada": "2026-12-14T02:06:25Z"
+      "ultimo_dato": "2026-12-15T01:10:55Z",
+      "fuente_actualizada": "2026-12-15T02:09:05Z"
     },
     "prensa": {
-      "ultimo_dato": "2026-12-14T23:11:15Z",
+      "ultimo_dato": "2026-12-15T07:41:34Z",
       "fuente_actualizada": null
     },
     "renovables": {
@@ -161,17 +161,10 @@
     }
   },
   "errores_hoy": [
-    "bopv: <urlopen error timed out>",
     "bocant: <urlopen error timed out>",
     "bopa: <urlopen error timed out>",
     "bon: <urlopen error timed out>",
-    "bopgi: <urlopen error timed out>",
-    "bopgr: <urlopen error timed out>",
-    "bopco: <urlopen error timed out>",
-    "bopo: <urlopen error timed out>",
-    "estatal: <urlopen error [Errno 110] Connection timed out>",
-    "autonomicas: <urlopen error [Errno 110] Connection timed out>",
-    "menores: <urlopen error [Errno 110] Connection timed out>"
+    "bopo: <urlopen error timed out>"
   ],
   "avisos": [
     "No se ha podido leer la fuente «Boletín Oficial de Cantabria (proyectos privados y de los ayuntamientos)» desde el 2026-12-10.",
