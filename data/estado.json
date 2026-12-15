@@ -1,13 +1,13 @@
 {
-  "ultima_ejecucion": "2026-12-14T06:08:40Z",
-  "obras_total": 158779,
+  "ultima_ejecucion": "2026-12-15T01:00:45Z",
+  "obras_total": 158863,
   "obras_por_tipo": {
-    "autorizacion": 19459,
+    "autorizacion": 19482,
     "licencia": 5640,
     "menor": 34148,
-    "noticia": 436,
+    "noticia": 491,
     "obra": 60239,
-    "proyecto": 10767,
+    "proyecto": 10773,
     "reforma": 28090
   },
   "fuentes": {
@@ -28,15 +28,15 @@
       "fuente_actualizada": null
     },
     "bocm": {
-      "ultimo_dato": "2026-12-11T00:00:00Z",
+      "ultimo_dato": "2026-12-14T00:00:00Z",
       "fuente_actualizada": null
     },
     "bocyl": {
-      "ultimo_dato": "2026-12-10T00:00:00Z",
+      "ultimo_dato": "2026-12-11T00:00:00Z",
       "fuente_actualizada": null
     },
     "boe": {
-      "ultimo_dato": "2026-12-12T00:00:00Z",
+      "ultimo_dato": "2026-12-14T00:00:00Z",
       "fuente_actualizada": null
     },
     "bog": {
@@ -60,11 +60,11 @@
       "fuente_actualizada": null
     },
     "bopba": {
-      "ultimo_dato": "2026-12-10T00:00:00Z",
+      "ultimo_dato": "2026-12-15T00:00:00Z",
       "fuente_actualizada": null
     },
     "bopbcn": {
-      "ultimo_dato": "2026-12-14T00:00:00Z",
+      "ultimo_dato": "2026-12-15T00:00:00Z",
       "fuente_actualizada": null
     },
     "bopcan": {
@@ -76,7 +76,7 @@
       "fuente_actualizada": null
     },
     "bopcr": {
-      "ultimo_dato": "2026-12-14T00:00:00Z",
+      "ultimo_dato": "2026-12-15T00:00:00Z",
       "fuente_actualizada": null
     },
     "bopcs": {
@@ -100,7 +100,7 @@
       "fuente_actualizada": null
     },
     "boptgn": {
-      "ultimo_dato": "2026-12-14T00:00:00Z",
+      "ultimo_dato": "2026-12-15T00:00:00Z",
       "fuente_actualizada": null
     },
     "bopv": {
@@ -120,7 +120,7 @@
       "fuente_actualizada": null
     },
     "doe": {
-      "ultimo_dato": "2026-12-10T00:00:00Z",
+      "ultimo_dato": "2026-12-14T00:00:00Z",
       "fuente_actualizada": null
     },
     "dog": {
@@ -148,7 +148,7 @@
       "fuente_actualizada": "2026-12-14T02:06:25Z"
     },
     "prensa": {
-      "ultimo_dato": "2026-12-14T05:15:45Z",
+      "ultimo_dato": "2026-12-14T23:11:15Z",
       "fuente_actualizada": null
     },
     "renovables": {
@@ -156,14 +156,22 @@
       "fuente_actualizada": null
     },
     "zaragoza": {
-      "ultimo_dato": "2026-12-11T09:03:30Z",
+      "ultimo_dato": "2026-12-14T13:57:41Z",
       "fuente_actualizada": null
     }
   },
   "errores_hoy": [
+    "bopv: <urlopen error timed out>",
     "bocant: <urlopen error timed out>",
     "bopa: <urlopen error timed out>",
-    "bon: <urlopen error timed out>"
+    "bon: <urlopen error timed out>",
+    "bopgi: <urlopen error timed out>",
+    "bopgr: <urlopen error timed out>",
+    "bopco: <urlopen error timed out>",
+    "bopo: <urlopen error timed out>",
+    "estatal: <urlopen error [Errno 110] Connection timed out>",
+    "autonomicas: <urlopen error [Errno 110] Connection timed out>",
+    "menores: <urlopen error [Errno 110] Connection timed out>"
   ],
   "avisos": [
     "No se ha podido leer la fuente «Boletín Oficial de Cantabria (proyectos privados y de los ayuntamientos)» desde el 2026-12-10.",
