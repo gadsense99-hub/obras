@@ -1,5 +1,5 @@
 {
-  "ultima_ejecucion": "2026-12-16T21:12:03Z",
+  "ultima_ejecucion": "2026-12-16T23:36:53Z",
   "obras_total": 159582,
   "obras_por_tipo": {
     "autorizacion": 19599,
@@ -163,7 +163,6 @@
   "errores_hoy": [
     "bocant: <urlopen error timed out>",
     "bopa: <urlopen error timed out>",
-    "bon: <urlopen error timed out>",
     "bopo: <urlopen error timed out>"
   ],
   "avisos": [
