@@ -1,11 +1,11 @@
 {
-  "ultima_ejecucion": "2026-12-16T02:38:42Z",
-  "obras_total": 159499,
+  "ultima_ejecucion": "2026-12-16T05:26:09Z",
+  "obras_total": 159518,
   "obras_por_tipo": {
-    "autorizacion": 19572,
+    "autorizacion": 19583,
     "licencia": 5640,
     "menor": 34464,
-    "noticia": 534,
+    "noticia": 542,
     "obra": 60376,
     "proyecto": 10823,
     "reforma": 28090
@@ -52,7 +52,7 @@
       "fuente_actualizada": null
     },
     "bon": {
-      "ultimo_dato": "2026-12-11T00:00:00Z",
+      "ultimo_dato": "2026-12-15T00:00:00Z",
       "fuente_actualizada": null
     },
     "bopa": {
@@ -148,7 +148,7 @@
       "fuente_actualizada": "2026-12-16T02:08:12Z"
     },
     "prensa": {
-      "ultimo_dato": "2026-12-15T22:02:34Z",
+      "ultimo_dato": "2026-12-16T04:32:24Z",
       "fuente_actualizada": null
     },
     "renovables": {
@@ -163,12 +163,10 @@
   "errores_hoy": [
     "bocant: <urlopen error timed out>",
     "bopa: <urlopen error timed out>",
-    "bon: <urlopen error timed out>",
     "bopo: <urlopen error timed out>"
   ],
   "avisos": [
     "No se ha podido leer la fuente «Boletín Oficial de Cantabria (proyectos privados y de los ayuntamientos)» desde el 2026-12-10.",
-    "No se ha podido leer la fuente «Boletín Oficial del Principado de Asturias (proyectos privados y de los ayuntamientos)» desde el 2026-12-10.",
-    "No se ha podido leer la fuente «Boletín Oficial de Navarra (proyectos privados y de los ayuntamientos)» desde el 2026-12-12."
+    "No se ha podido leer la fuente «Boletín Oficial del Principado de Asturias (proyectos privados y de los ayuntamientos)» desde el 2026-12-10."
   ]
 }
