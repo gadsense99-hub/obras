@@ -1,11 +1,11 @@
 {
-  "ultima_ejecucion": "2026-12-16T05:26:09Z",
-  "obras_total": 159518,
+  "ultima_ejecucion": "2026-12-16T08:39:41Z",
+  "obras_total": 159535,
   "obras_por_tipo": {
-    "autorizacion": 19583,
+    "autorizacion": 19596,
     "licencia": 5640,
     "menor": 34464,
-    "noticia": 542,
+    "noticia": 546,
     "obra": 60376,
     "proyecto": 10823,
     "reforma": 28090
@@ -32,11 +32,11 @@
       "fuente_actualizada": null
     },
     "bocyl": {
-      "ultimo_dato": "2026-12-14T00:00:00Z",
+      "ultimo_dato": "2026-12-15T00:00:00Z",
       "fuente_actualizada": null
     },
     "boe": {
-      "ultimo_dato": "2026-12-15T00:00:00Z",
+      "ultimo_dato": "2026-12-16T00:00:00Z",
       "fuente_actualizada": null
     },
     "bog": {
@@ -148,7 +148,7 @@
       "fuente_actualizada": "2026-12-16T02:08:12Z"
     },
     "prensa": {
-      "ultimo_dato": "2026-12-16T04:32:24Z",
+      "ultimo_dato": "2026-12-16T07:12:00Z",
       "fuente_actualizada": null
     },
     "renovables": {
