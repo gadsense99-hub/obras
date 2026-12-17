@@ -1,11 +1,11 @@
 {
-  "ultima_ejecucion": "2026-12-17T14:11:18Z",
-  "obras_total": 159637,
+  "ultima_ejecucion": "2026-12-17T18:28:30Z",
+  "obras_total": 159701,
   "obras_por_tipo": {
-    "autorizacion": 19649,
+    "autorizacion": 19674,
     "licencia": 5640,
     "menor": 34464,
-    "noticia": 590,
+    "noticia": 629,
     "obra": 60376,
     "proyecto": 10828,
     "reforma": 28090
@@ -64,7 +64,7 @@
       "fuente_actualizada": null
     },
     "bopbcn": {
-      "ultimo_dato": "2026-12-16T00:00:00Z",
+      "ultimo_dato": "2026-12-17T00:00:00Z",
       "fuente_actualizada": null
     },
     "bopcan": {
@@ -112,7 +112,7 @@
       "fuente_actualizada": null
     },
     "catalunya": {
-      "ultimo_dato": "2026-10-21T00:00:00Z",
+      "ultimo_dato": "2026-12-03T00:00:00Z",
       "fuente_actualizada": null
     },
     "docm": {
@@ -148,7 +148,7 @@
       "fuente_actualizada": "2026-12-16T02:08:12Z"
     },
     "prensa": {
-      "ultimo_dato": "2026-12-16T21:00:09Z",
+      "ultimo_dato": "2026-12-17T17:49:02Z",
       "fuente_actualizada": null
     },
     "renovables": {
@@ -161,10 +161,15 @@
     }
   },
   "errores_hoy": [
+    "boe: no se ha podido leer ningún sumario del BOE",
+    "boa: <urlopen error timed out>",
     "bocant: <urlopen error timed out>",
     "bopa: <urlopen error timed out>",
     "bon: <urlopen error timed out>",
-    "bopo: <urlopen error timed out>"
+    "bopo: <urlopen error timed out>",
+    "estatal: <urlopen error [Errno 110] Connection timed out>",
+    "autonomicas: <urlopen error [Errno 110] Connection timed out>",
+    "menores: <urlopen error [Errno 110] Connection timed out>"
   ],
   "avisos": [
     "No se ha podido leer la fuente «Boletín Oficial de Cantabria (proyectos privados y de los ayuntamientos)» desde el 2026-12-10.",
