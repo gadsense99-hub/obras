@@ -1,11 +1,11 @@
 {
-  "ultima_ejecucion": "2026-12-18T13:21:46Z",
-  "obras_total": 160250,
+  "ultima_ejecucion": "2026-12-18T17:34:51Z",
+  "obras_total": 160272,
   "obras_por_tipo": {
     "autorizacion": 19727,
     "licencia": 5640,
     "menor": 34858,
-    "noticia": 671,
+    "noticia": 693,
     "obra": 60376,
     "proyecto": 10888,
     "reforma": 28090
@@ -148,7 +148,7 @@
       "fuente_actualizada": "2026-12-18T02:09:20Z"
     },
     "prensa": {
-      "ultimo_dato": "2026-12-18T12:37:16Z",
+      "ultimo_dato": "2026-12-18T17:01:30Z",
       "fuente_actualizada": null
     },
     "renovables": {
@@ -156,7 +156,7 @@
       "fuente_actualizada": null
     },
     "zaragoza": {
-      "ultimo_dato": "2026-12-16T14:31:39Z",
+      "ultimo_dato": "2026-12-18T14:38:57Z",
       "fuente_actualizada": null
     }
   },
