@@ -1,26 +1,26 @@
 {
-  "ultima_ejecucion": "2026-12-17T21:23:45Z",
-  "obras_total": 159933,
+  "ultima_ejecucion": "2026-12-18T13:21:46Z",
+  "obras_total": 160250,
   "obras_por_tipo": {
-    "autorizacion": 19675,
+    "autorizacion": 19727,
     "licencia": 5640,
-    "menor": 34651,
-    "noticia": 640,
+    "menor": 34858,
+    "noticia": 671,
     "obra": 60376,
-    "proyecto": 10861,
+    "proyecto": 10888,
     "reforma": 28090
   },
   "fuentes": {
     "autonomicas": {
       "ultimo_dato": "2026-12-09T14:14:31Z",
-      "fuente_actualizada": "2026-12-17T02:00:51Z"
+      "fuente_actualizada": "2026-12-18T02:00:45Z"
     },
     "boa": {
-      "ultimo_dato": "2026-12-17T00:00:00Z",
+      "ultimo_dato": "2026-12-18T00:00:00Z",
       "fuente_actualizada": null
     },
     "boc": {
-      "ultimo_dato": "2026-12-17T00:00:00Z",
+      "ultimo_dato": "2026-12-18T00:00:00Z",
       "fuente_actualizada": null
     },
     "bocant": {
@@ -28,15 +28,15 @@
       "fuente_actualizada": null
     },
     "bocm": {
-      "ultimo_dato": "2026-12-17T00:00:00Z",
+      "ultimo_dato": "2026-12-18T00:00:00Z",
       "fuente_actualizada": null
     },
     "bocyl": {
-      "ultimo_dato": "2026-12-16T00:00:00Z",
+      "ultimo_dato": "2026-12-17T00:00:00Z",
       "fuente_actualizada": null
     },
     "boe": {
-      "ultimo_dato": "2026-12-17T00:00:00Z",
+      "ultimo_dato": "2026-12-18T00:00:00Z",
       "fuente_actualizada": null
     },
     "bog": {
@@ -48,7 +48,7 @@
       "fuente_actualizada": null
     },
     "boja": {
-      "ultimo_dato": "2026-12-17T00:00:00Z",
+      "ultimo_dato": "2026-12-18T00:00:00Z",
       "fuente_actualizada": null
     },
     "bon": {
@@ -64,11 +64,11 @@
       "fuente_actualizada": null
     },
     "bopbcn": {
-      "ultimo_dato": "2026-12-17T00:00:00Z",
+      "ultimo_dato": "2026-12-18T00:00:00Z",
       "fuente_actualizada": null
     },
     "bopcan": {
-      "ultimo_dato": "2026-12-16T00:00:00Z",
+      "ultimo_dato": "2026-12-18T00:00:00Z",
       "fuente_actualizada": null
     },
     "bopco": {
@@ -76,7 +76,7 @@
       "fuente_actualizada": null
     },
     "bopcr": {
-      "ultimo_dato": "2026-12-17T00:00:00Z",
+      "ultimo_dato": "2026-12-18T00:00:00Z",
       "fuente_actualizada": null
     },
     "bopcs": {
@@ -84,11 +84,11 @@
       "fuente_actualizada": null
     },
     "bopgi": {
-      "ultimo_dato": "2026-12-17T00:00:00Z",
+      "ultimo_dato": "2026-12-18T00:00:00Z",
       "fuente_actualizada": null
     },
     "bopgr": {
-      "ultimo_dato": "2026-12-16T00:00:00Z",
+      "ultimo_dato": "2026-12-18T00:00:00Z",
       "fuente_actualizada": null
     },
     "bopo": {
@@ -96,19 +96,19 @@
       "fuente_actualizada": null
     },
     "bopse": {
-      "ultimo_dato": "2026-12-17T00:00:00Z",
+      "ultimo_dato": "2026-12-18T00:00:00Z",
       "fuente_actualizada": null
     },
     "boptgn": {
-      "ultimo_dato": "2026-12-17T00:00:00Z",
+      "ultimo_dato": "2026-12-18T00:00:00Z",
       "fuente_actualizada": null
     },
     "bopv": {
-      "ultimo_dato": "2026-12-17T00:00:00Z",
+      "ultimo_dato": "2026-12-18T00:00:00Z",
       "fuente_actualizada": null
     },
     "botha": {
-      "ultimo_dato": "2026-12-09T00:00:00Z",
+      "ultimo_dato": "2026-12-18T00:00:00Z",
       "fuente_actualizada": null
     },
     "catalunya": {
@@ -116,7 +116,7 @@
       "fuente_actualizada": null
     },
     "docm": {
-      "ultimo_dato": "2026-12-17T00:00:00Z",
+      "ultimo_dato": "2026-12-18T00:00:00Z",
       "fuente_actualizada": null
     },
     "doe": {
@@ -124,15 +124,15 @@
       "fuente_actualizada": null
     },
     "dog": {
-      "ultimo_dato": "2026-12-17T00:00:00Z",
+      "ultimo_dato": "2026-12-18T00:00:00Z",
       "fuente_actualizada": null
     },
     "dogc": {
-      "ultimo_dato": "2026-12-17T00:00:00Z",
+      "ultimo_dato": "2026-12-18T00:00:00Z",
       "fuente_actualizada": null
     },
     "dogv": {
-      "ultimo_dato": "2026-12-17T00:00:00Z",
+      "ultimo_dato": "2026-12-18T00:00:00Z",
       "fuente_actualizada": null
     },
     "estatal": {
@@ -144,11 +144,11 @@
       "fuente_actualizada": null
     },
     "menores": {
-      "ultimo_dato": "2026-12-17T01:16:55Z",
-      "fuente_actualizada": "2026-12-17T02:08:14Z"
+      "ultimo_dato": "2026-12-18T01:11:32Z",
+      "fuente_actualizada": "2026-12-18T02:09:20Z"
     },
     "prensa": {
-      "ultimo_dato": "2026-12-17T21:00:00Z",
+      "ultimo_dato": "2026-12-18T12:37:16Z",
       "fuente_actualizada": null
     },
     "renovables": {
