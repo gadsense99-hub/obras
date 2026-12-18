@@ -1,11 +1,11 @@
 {
-  "ultima_ejecucion": "2026-12-18T17:34:51Z",
-  "obras_total": 160272,
+  "ultima_ejecucion": "2026-12-18T20:48:45Z",
+  "obras_total": 160287,
   "obras_por_tipo": {
     "autorizacion": 19727,
     "licencia": 5640,
     "menor": 34858,
-    "noticia": 693,
+    "noticia": 708,
     "obra": 60376,
     "proyecto": 10888,
     "reforma": 28090
@@ -148,7 +148,7 @@
       "fuente_actualizada": "2026-12-18T02:09:20Z"
     },
     "prensa": {
-      "ultimo_dato": "2026-12-18T17:01:30Z",
+      "ultimo_dato": "2026-12-18T20:09:22Z",
       "fuente_actualizada": null
     },
     "renovables": {
