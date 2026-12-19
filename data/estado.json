@@ -1,19 +1,19 @@
 {
-  "ultima_ejecucion": "2026-12-18T20:48:45Z",
-  "obras_total": 160287,
+  "ultima_ejecucion": "2026-12-19T12:26:06Z",
+  "obras_total": 160704,
   "obras_por_tipo": {
-    "autorizacion": 19727,
+    "autorizacion": 19734,
     "licencia": 5640,
-    "menor": 34858,
-    "noticia": 708,
-    "obra": 60376,
-    "proyecto": 10888,
+    "menor": 35083,
+    "noticia": 729,
+    "obra": 60503,
+    "proyecto": 10925,
     "reforma": 28090
   },
   "fuentes": {
     "autonomicas": {
-      "ultimo_dato": "2026-12-09T14:14:31Z",
-      "fuente_actualizada": "2026-12-18T02:00:45Z"
+      "ultimo_dato": "2026-12-19T01:00:02Z",
+      "fuente_actualizada": "2026-12-19T02:01:12Z"
     },
     "boa": {
       "ultimo_dato": "2026-12-18T00:00:00Z",
@@ -36,7 +36,7 @@
       "fuente_actualizada": null
     },
     "boe": {
-      "ultimo_dato": "2026-12-18T00:00:00Z",
+      "ultimo_dato": "2026-12-19T00:00:00Z",
       "fuente_actualizada": null
     },
     "bog": {
@@ -44,7 +44,7 @@
       "fuente_actualizada": null
     },
     "boib": {
-      "ultimo_dato": "2026-12-17T00:00:00Z",
+      "ultimo_dato": "2026-12-19T00:00:00Z",
       "fuente_actualizada": null
     },
     "boja": {
@@ -80,7 +80,7 @@
       "fuente_actualizada": null
     },
     "bopcs": {
-      "ultimo_dato": "2026-12-12T00:00:00Z",
+      "ultimo_dato": "2026-12-19T00:00:00Z",
       "fuente_actualizada": null
     },
     "bopgi": {
@@ -144,11 +144,11 @@
       "fuente_actualizada": null
     },
     "menores": {
-      "ultimo_dato": "2026-12-18T01:11:32Z",
-      "fuente_actualizada": "2026-12-18T02:09:20Z"
+      "ultimo_dato": "2026-12-19T01:59:35Z",
+      "fuente_actualizada": "2026-12-19T02:12:26Z"
     },
     "prensa": {
-      "ultimo_dato": "2026-12-18T20:09:22Z",
+      "ultimo_dato": "2026-12-19T09:13:05Z",
       "fuente_actualizada": null
     },
     "renovables": {
