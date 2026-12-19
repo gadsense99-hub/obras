@@ -1,11 +1,11 @@
 {
-  "ultima_ejecucion": "2026-12-19T16:27:39Z",
-  "obras_total": 160708,
+  "ultima_ejecucion": "2026-12-19T19:50:12Z",
+  "obras_total": 160715,
   "obras_por_tipo": {
     "autorizacion": 19734,
     "licencia": 5640,
     "menor": 35083,
-    "noticia": 733,
+    "noticia": 740,
     "obra": 60503,
     "proyecto": 10925,
     "reforma": 28090
@@ -148,7 +148,7 @@
       "fuente_actualizada": "2026-12-19T02:12:26Z"
     },
     "prensa": {
-      "ultimo_dato": "2026-12-19T13:11:43Z",
+      "ultimo_dato": "2026-12-19T18:18:09Z",
       "fuente_actualizada": null
     },
     "renovables": {
@@ -164,7 +164,8 @@
     "bocant: <urlopen error timed out>",
     "bopa: <urlopen error timed out>",
     "bon: <urlopen error timed out>",
-    "bopo: <urlopen error timed out>"
+    "bopo: <urlopen error timed out>",
+    "boptgn: <urlopen error [Errno 111] Connection refused>"
   ],
   "avisos": [
     "No se ha podido leer la fuente «Boletín Oficial de Cantabria (proyectos privados y de los ayuntamientos)» desde el 2026-12-10.",
