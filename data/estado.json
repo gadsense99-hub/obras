@@ -1,5 +1,5 @@
 {
-  "ultima_ejecucion": "2026-12-20T17:13:40Z",
+  "ultima_ejecucion": "2026-12-20T21:30:26Z",
   "obras_total": 160841,
   "obras_por_tipo": {
     "autorizacion": 19754,
@@ -161,9 +161,21 @@
     }
   },
   "errores_hoy": [
+    "madrid: HTTP Error 403: Forbidden",
+    "boe: no se ha podido leer ningún sumario del BOE",
+    "boja: <urlopen error timed out>",
+    "docm: <urlopen error timed out>",
+    "dog: <urlopen error timed out>",
+    "boa: <urlopen error timed out>",
     "bocant: <urlopen error timed out>",
     "bopa: <urlopen error timed out>",
-    "bopo: <urlopen error timed out>"
+    "bon: <urlopen error timed out>",
+    "bopse: <urlopen error timed out>",
+    "bopgr: <urlopen error timed out>",
+    "bopco: <urlopen error timed out>",
+    "bopba: <urlopen error timed out>",
+    "bopo: <urlopen error timed out>",
+    "bopcs: <urlopen error timed out>"
   ],
   "avisos": [
     "No se ha podido leer la fuente «Boletín Oficial de Cantabria (proyectos privados y de los ayuntamientos)» desde el 2026-12-10.",
