@@ -38,7 +38,7 @@
       <div class="marca"><span class="marca-icono"></span>Obras</div>
       <label class="buscador">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Buscar: hotel, nave, colegio, Ferrovial…" autocomplete="off"
+        <input id="q" type="search" placeholder="Buscar: hotel, nave, colegio, Ferrovial…" autocomplete="off" autocapitalize="off" enterkeyhint="search"
                aria-label="Buscar por palabras">
       </label>
       <nav class="pestanas" aria-label="Vistas">
@@ -68,8 +68,10 @@
           </button>
           <div class="desplegable">
             <h3 class="grupo-titulo">¿Dónde?</h3>
-            <input id="lugar" class="entrada" type="text" list="lugares" placeholder="Municipio, provincia o comunidad" autocomplete="off">
-            <datalist id="lugares"></datalist>
+            <input id="lugar" class="entrada" type="text" placeholder="Municipio, provincia o comunidad" autocomplete="off" enterkeyhint="done"
+                   aria-label="Lugar" aria-controls="sugerencias">
+            <div id="sugerencias" class="sugerencias" hidden></div>
+            <p id="lugar-error" class="ayuda error" role="status" hidden></p>
             <p class="ayuda">Con un municipio puedes ampliar la búsqueda alrededor:</p>
             <div class="opciones" id="radios" role="group" aria-label="Ampliar zona">
               <button type="button" data-radio="0" class="activa">Solo ahí</button>
@@ -81,12 +83,23 @@
           </div>
         </div>
 
+        <div class="grupo" data-grupo="tema">
+          <button type="button" class="filtro-boton" aria-expanded="false">
+            <span class="filtro-nombre">Tema</span><span class="filtro-valor" id="v-tema">Todos</span>
+          </button>
+          <div class="desplegable">
+            <h3 class="grupo-titulo">¿Qué se construye?</h3>
+            <div class="lista-opciones" id="temas" role="group" aria-label="Tema"></div>
+            <label class="casilla"><input id="ver-via" type="checkbox"> <span>Mostrar también calles, asfalto y redes <span id="n-via" class="suave"></span></span></label>
+          </div>
+        </div>
+
         <div class="grupo" data-grupo="tipo">
           <button type="button" class="filtro-boton" aria-expanded="false">
             <span class="filtro-nombre">Tipo</span><span class="filtro-valor" id="v-tipo">Todos</span>
           </button>
           <div class="desplegable">
-            <h3 class="grupo-titulo">Tipo de obra</h3>
+            <h3 class="grupo-titulo">De dónde sale</h3>
             <div class="lista-opciones" id="tipos" role="group" aria-label="Tipo"></div>
           </div>
         </div>
@@ -123,7 +136,7 @@
               <button type="button" data-dias="90">3 meses</button>
             </div>
             <label class="casilla"><input id="abiertas" type="checkbox"> Solo con plazo de ofertas abierto</label>
-            <label class="casilla"><input id="nuevas" type="checkbox"> Solo nuevas desde mi última visita <span id="n-nuevas" class="suave"></span></label>
+            <label class="casilla"><input id="nuevas" type="checkbox"> <span>Solo nuevas desde mi última visita <span id="n-nuevas" class="suave"></span></span></label>
           </div>
         </div>
 

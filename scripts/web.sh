@@ -11,7 +11,7 @@ mkdir -p "$salida/datos"
 cp -r web/. "$salida/"
 tmp="$(mktemp -d)"
 python -m obras.web --db "$db" --carpeta "$tmp"
-for parte in vivas ejecucion; do
+for parte in vivas ejecucion resto; do
   # mismo formato que lee web/app.js: AES-256-CBC, clave derivada con PBKDF2-SHA256 (200.000 vueltas)
   openssl enc -aes-256-cbc -pbkdf2 -md sha256 -iter 200000 -salt -pass env:WEB_CLAVE \
     -in "$tmp/$parte.json.gz" -out "$salida/datos/$parte.bin"

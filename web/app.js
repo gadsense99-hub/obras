@@ -38,6 +38,12 @@ const ESTADOS = {
   CONCEDIDA: "Licencia concedida", AUTORIZADA: "Autorizada", INFO_PUBLICA: "En información pública",
   IMPACTO_AMBIENTAL: "Evaluación ambiental", EN_TRAMITE: "En tramitación", NOTICIA: "Noticia",
 };
+// fases que solo se ven en las guardadas (esas obras ya no están en la lista)
+const FASES_FIN = {
+  terminada: { nombre: "Terminada", color: "var(--tinta-3)", ayuda: "Estimado con su plazo de obra" },
+  anulada: { nombre: "Anulada", color: "#b3261e", ayuda: "Anulada, retirada o no autorizada" },
+};
+const faseDe = (o) => FASES[o.fase] || FASES_FIN[o.fase];
 const ESTADOS_GUARDADA = ["Oportunidad", "Contactado", "Presupuesto enviado", "Ganada", "Descartada"];
 const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 
@@ -86,9 +92,10 @@ const esPersona = (n) => /^(un autónomo|un particular)$/.test(n || "");
 const plazoAbierto = (o) => o.estado === "PUB" && o.plazo && o.plazo.slice(0, 10) >= HOY;
 
 // ---------------------------------------------------------------- estado
-const datos = { obras: [], porId: new Map(), generado: null, ejecucionCargada: false, lugares: new Map(), sinonimos: {} };
+const datos = { obras: [], porId: new Map(), generado: null, ejecucionCargada: false, lugares: new Map(), sinonimos: {}, temas: {} };
 const filtro = {
   q: "", lugar: null, radio: 0, fases: new Set(FASES_INICIALES), tipos: new Set(Object.keys(TIPOS)),
+  temas: new Set(), via: false, // sin temas marcados = todos; via = calles, asfalto y redes (escondidas salvo que se pidan)
   impMin: null, impMax: null, sinImporte: true, dias: 0, abiertas: false, nuevas: false, empresa: null, orden: "fecha",
 };
 let resultado = [];
@@ -112,10 +119,14 @@ async function descifrar(buffer, pass) {
   return JSON.parse(await new Response(flujo).text());
 }
 
-async function cargar(parte, pass) {
+async function bajar(parte, pass) {
   const r = await fetch(`datos/${parte}.bin`, { cache: "no-cache" });
   if (!r.ok) throw new Error("descarga");
-  const d = await descifrar(await r.arrayBuffer(), pass);
+  return descifrar(await r.arrayBuffer(), pass);
+}
+
+async function cargar(parte, pass) {
+  const d = await bajar(parte, pass);
   const i = Object.fromEntries(d.campos.map((c, n) => [c, n]));
   for (const f of d.obras) {
     const o = {};
@@ -131,6 +142,7 @@ async function cargar(parte, pass) {
   }
   datos.generado = d.generado;
   if (d.sinonimos) datos.sinonimos = d.sinonimos;
+  if (d.temas) datos.temas = d.temas;
   // islas como lugar: "Isla de Lanzarote" = sus municipios
   for (const [isla, [provincia, municipios]] of Object.entries(d.islas || {}))
     datos.lugares.set(`Isla de ${isla}`, { tipo: "isla", nombre: `Isla de ${isla}`, provincia, municipios: new Set(municipios) });
@@ -164,16 +176,27 @@ function arrancar() {
   $("#cerrojo").hidden = true;
   $("#app").hidden = false;
   localStorage.setItem("obras.visita", AHORA);
-  const nuevas = visitaAnterior ? datos.obras.filter((o) => o.visto && o.visto > visitaAnterior).length : 0;
+  const nuevas = visitaAnterior ? datos.obras.filter((o) => !esVia(o) && o.visto && o.visto > visitaAnterior).length : 0;
   $("#n-nuevas").textContent = visitaAnterior ? `(${nuevas.toLocaleString("es-ES")} desde el ${fecha(visitaAnterior)})` : "";
   const g = datos.generado ? new Date(datos.generado) : null;
   $("#actualizado").textContent = g && !isNaN(g)
     ? `Datos actualizados el ${g.toLocaleString("es-ES", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" })}`
     : "";
-  $("#lugares").innerHTML = [...datos.lugares.keys()].sort((a, b) => a.localeCompare(b, "es")).map((k) => `<option value="${esc(k)}">`).join("");
   pintarTipos();
+  pintarTemas();
   pintarContadorGuardadas();
   aplicar();
+  revisarGuardadas();
+}
+
+const esVia = (o) => o.temas?.[0] === "via";
+function pintarTemas() {
+  const n = {};
+  for (const o of datos.obras) for (const t of o.temas || []) n[t] = (n[t] || 0) + 1;
+  $("#temas").innerHTML = Object.entries(datos.temas).filter(([k]) => k !== "via").map(([k, nombre]) =>
+    `<button type="button" data-tema="${k}" class="${filtro.temas.has(k) ? "activa" : ""}" aria-pressed="${filtro.temas.has(k)}">` +
+    `<span class="marca-check"></span>${esc(nombre)}<small>${(n[k] || 0).toLocaleString("es-ES")}</small></button>`).join("");
+  $("#n-via").textContent = `(${(n.via || 0).toLocaleString("es-ES")})`;
 }
 
 function pintarTipos() {
@@ -204,6 +227,7 @@ function distanciaKm(a, b, c, d) {
 // todo menos la fase (las pestañas de fase cuentan sobre esto)
 function pasa(o) {
   if (!filtro.tipos.has(o.cat)) return false;
+  if (!esVia(o) && filtro.temas.size && !o.temas?.some((t) => filtro.temas.has(t))) return false;
   const l = filtro.lugar;
   o._km = null;
   if (l) {
@@ -235,10 +259,14 @@ function pasa(o) {
   if (filtro.q) for (const { p, formas } of filtro.q) {
     if (formas ? !formas.some((v) => o.textoObra.includes(" " + v)) : !o.texto.includes(" " + p)) return false;
   }
+  // calles, asfalto y redes: solo si se piden (de una empresa se ven todas sus obras)
+  if (esVia(o) && !filtro.via && !filtro.empresa) { if (filtro.fases.has(o.fase)) viasOcultas++; return false; }
   return true;
 }
 
+let viasOcultas = 0;
 function aplicar() {
+  viasOcultas = 0;
   const base = datos.obras.filter(pasa);
   cuentas = {};
   for (const o of base) cuentas[o.fase] = (cuentas[o.fase] || 0) + 1;
@@ -274,7 +302,10 @@ function pintarValores() {
   let cuandoTxt = fechas[filtro.dias];
   if (filtro.abiertas) cuandoTxt = filtro.dias ? cuandoTxt + " · en plazo" : "Plazo abierto";
   if (filtro.nuevas) cuandoTxt = "Nuevas para mí";
-  const valores = { zona: [zona, !!l], tipo: [tipo, nt !== total], importe: [importe, !!(filtro.impMin || filtro.impMax)],
+  const ns = filtro.temas.size;
+  let tema = !ns ? "Todos" : ns === 1 ? datos.temas[[...filtro.temas][0]] : `${ns} temas`;
+  if (filtro.via) tema += " + calles";
+  const valores = { zona: [zona, !!l], tema: [tema, !!(ns || filtro.via)], tipo: [tipo, nt !== total], importe: [importe, !!(filtro.impMin || filtro.impMax)],
                     fecha: [cuandoTxt, !!(filtro.dias || filtro.abiertas || filtro.nuevas)] };
   let n = 0;
   for (const [g, [texto, activo]] of Object.entries(valores)) {
@@ -293,8 +324,11 @@ function pintarValores() {
 function pintarResumen() {
   const total = resultado.reduce((s, o) => s + (o.importe ?? o.importe_adj ?? 0), 0);
   let t = `<span class="total">${resultado.length.toLocaleString("es-ES")} ${resultado.length === 1 ? "obra" : "obras"}</span>`;
-  if (total) t += ` · <b>${eurosCorto(total)}</b> de presupuesto conocido`;
+  if (total) t += ` · <b>${eurosCorto(total)}</b> <span class="largo">de presupuesto conocido</span>`;
+  // si se busca algo concreto ("asfalto") que está escondido, se dice
+  if (filtro.q && viasOcultas) t += ` · ${viasOcultas.toLocaleString("es-ES")} de calles y redes sin mostrar <button type="button" class="enlace" id="mostrar-via">Mostrar</button>`;
   $("#resumen").innerHTML = t;
+  if ($("#mostrar-via")) $("#mostrar-via").onclick = () => { filtro.via = true; $("#ver-via").checked = true; aplicar(); };
   const fe = $("#filtro-empresa");
   if (filtro.empresa) {
     fe.hidden = false;
@@ -314,7 +348,7 @@ function quien(o) {
 }
 
 function tarjeta(o, nueva, g) {
-  const f = FASES[o.fase];
+  const f = faseDe(o);
   const imp = o.importe ?? o.importe_adj;
   const lugar = sitio(o) || "Lugar sin indicar";
   const q = quien(o);
@@ -328,6 +362,7 @@ function tarjeta(o, nueva, g) {
     <div class="obra-cabeza">
       ${f ? `<span class="fase" style="--c:${f.color}">${esc(f.nombre)}</span>` : ""}
       ${g ? `<span class="etiqueta-guardada">${esc(g.estado)}</span>` : ""}
+      ${g?.sinVer ? '<span class="nueva">Ha avanzado</span>' : ""}
       <span>${esc(TIPO_CORTO[o.cat] || "")}</span>
       ${nueva ? '<span class="nueva">Nueva</span>' : ""}
       <span class="cuando">${cuando(o.fecha || o.fecha_adj)}</span>
@@ -342,6 +377,7 @@ function tarjeta(o, nueva, g) {
       ${q ? `<span class="quien">${q[0]} ${esc(q[1])}</span>` : ""}
     </div>
     ${plazo}
+    ${g?.avances?.length ? `<p class="avance">${fecha(g.avances[0].fecha)}: ${esc(g.avances[0].texto)}</p>` : ""}
     ${g && g.nota ? `<p class="nota-guardada">${esc(g.nota.slice(0, 160))}</p>` : ""}
   </li>`;
 }
@@ -366,7 +402,8 @@ for (const id of ["#lista", "#guardadas"]) {
 }
 
 // ---------------------------------------------------------------- mapa
-let mapa = null, grupo = null;
+let mapa = null, grupo = null, mapaPintado = null;
+const MOVIL = matchMedia("(max-width: 860px)");
 // "Ver ficha" de las ventanitas del mapa (sin onclick en el HTML: el id va como dato, no como código)
 $("#mapa").addEventListener("click", (e) => { const b = e.target.closest("[data-abrir]"); if (b) abrirFicha(b.dataset.abrir); });
 function pintarMapa() {
@@ -377,11 +414,23 @@ function pintarMapa() {
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19, referrerPolicy: "strict-origin",
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    }).on("tileerror", ({ tile }) => { // un trozo que no llega (mala cobertura): se pide otra vez, como mucho dos
+      const n = Number(tile.dataset.intentos || 0);
+      if (n < 2) { tile.dataset.intentos = n + 1; setTimeout(() => { const u = tile.src; tile.src = ""; tile.src = u; }, 1500 * (n + 1)); }
     }).addTo(mapa);
-    grupo = L.markerClusterGroup({ chunkedLoading: true, showCoverageOnHover: false, maxClusterRadius: 50 });
+    grupo = L.markerClusterGroup({
+      chunkedLoading: true, showCoverageOnHover: false, maxClusterRadius: 50,
+      iconCreateFunction: (c) => { // el círculo crece con las cifras ("18.964" no cabe en uno pequeño)
+        const n = c.getChildCount().toLocaleString("es-ES", { useGrouping: "always" }), t = 40 + Math.max(0, n.length - 3) * 6;
+        return L.divIcon({ className: "marker-cluster", html: `<div>${n}</div>`, iconSize: [t, t] });
+      },
+    });
     mapa.addLayer(grupo);
   }
-  setTimeout(() => mapa.invalidateSize(), 50);
+  mapa.invalidateSize();
+  setTimeout(() => mapa.invalidateSize(), 300); // y otra vez con la página ya colocada
+  if (mapaPintado === resultado) return; // al volver de la lista, el mapa sigue donde estaba
+  mapaPintado = resultado;
   grupo.clearLayers();
   // varias obras en el mismo municipio: se separan un poco para que se puedan pulsar
   const repetidos = new Map();
@@ -391,18 +440,23 @@ function pintarMapa() {
     const k = o.lat + "," + o.lon, n = repetidos.get(k) || 0;
     repetidos.set(k, n + 1);
     const ang = n * 2.4, r = n ? 0.0025 * Math.sqrt(n) : 0;
-    const icono = L.divIcon({ className: "", html: `<div class="punto" style="--c:${FASES[o.fase]?.color || "var(--acento)"}"></div>`, iconSize: [16, 16] });
+    const icono = L.divIcon({ className: "", html: `<div class="punto-toque"><div class="punto" style="--c:${FASES[o.fase]?.color || "var(--acento)"}"></div></div>`, iconSize: MOVIL.matches ? [34, 34] : [16, 16] });
     const m = L.marker([o.lat + r * Math.cos(ang), o.lon + r * Math.sin(ang)], { icon: icono, title: o.titulo });
     m.bindPopup(() => {
       const imp = o.importe ?? o.importe_adj;
-      return `<b>${esc(o.titulo.slice(0, 140))}</b><br><span class="suave">${esc(sitio(o))}${imp != null ? " · " + eurosCorto(imp) : ""}</span><br>` +
+      return `<b>${esc(o.titulo.length > 120 ? o.titulo.slice(0, 117) + "…" : o.titulo)}</b><br><span class="suave">${esc(sitio(o))}${imp != null ? " · " + eurosCorto(imp) : ""}</span><br>` +
         `<button type="button" class="boton" data-abrir="${esc(o.id)}">Ver ficha</button>`;
-    });
+    }, { maxWidth: Math.min(300, mapa.getSize().x - 90), autoPanPadding: [12, 12] });
     marcas.push(m);
   }
   grupo.addLayers(marcas);
   if (filtro.lugar?.tipo === "municipio") mapa.setView([filtro.lugar.lat, filtro.lugar.lon], filtro.radio > 50 ? 8 : filtro.radio > 10 ? 9 : 11);
-  else if (marcas.length) mapa.fitBounds(grupo.getBounds(), { maxZoom: 11, padding: [20, 20] });
+  else if (marcas.length) {
+    const b = L.latLngBounds(marcas.map((m) => m.getLatLng()));
+    // en el móvil, con Canarias y la península a la vez solo se vería mar y África: se encuadra la península
+    if (MOVIL.matches && b.getWest() < -12 && b.getEast() > -10) mapa.fitBounds([[36, -9.3], [43.8, 4.3]]);
+    else mapa.fitBounds(b, { maxZoom: 11, padding: [20, 20] });
+  }
 }
 
 // ---------------------------------------------------------------- ficha
@@ -417,7 +471,8 @@ function hecho(titulo, valor, destacado) {
 function abrirFicha(id) {
   const o = datos.porId.get(id) || guardadas[id]?.copia;
   if (!o) return;
-  const f = FASES[o.fase];
+  if (guardadas[id]?.sinVer) { delete guardadas[id].sinVer; guardar(); }
+  const f = faseDe(o);
   const g = guardadas[id];
   const tel = o.telefono ? String(o.telefono).replace(/[^\d+]/g, "") : "";
 
@@ -467,6 +522,10 @@ function abrirFicha(id) {
         <a class="boton" href="#" data-empresa="${esc(nombre)}" data-nif="${esc(nif && una ? nif : "")}">${ICONO.lista}Sus obras</a>
       </div></div></section>`;
   }
+  if (g?.avances?.length) {
+    h += `<section class="seccion"><h3>Cómo ha avanzado desde que la guardaste</h3><ul class="avances">
+      ${g.avances.map((a) => `<li><b>${fecha(a.fecha)}</b> ${esc(a.texto)}</li>`).join("")}</ul></section>`;
+  }
   if (g) {
     h += `<section class="seccion"><h3>Tu seguimiento</h3><div class="guardar-panel">
       <div class="opciones" id="estado-guardada">${ESTADOS_GUARDADA.map((e) => `<button type="button" data-estado="${esc(e)}" class="${g.estado === e ? "activa" : ""}">${esc(e)}</button>`).join("")}</div>
@@ -481,16 +540,20 @@ function abrirFicha(id) {
       <button type="button" class="boton ${g ? "" : "boton-principal"}" id="boton-guardar">${ICONO.marca}${g ? "Guardada" : "Guardar"}</button>
     </div>`;
 
+  const misma = $("#ficha").classList.contains("abierta") && $("#ficha").dataset.id === id; // al guardar o cambiar el estado no se sube
+  const altura = $("#ficha").scrollTop;
+  $("#ficha").dataset.id = id;
   $("#ficha-cuerpo").innerHTML = h;
-  $("#ficha").scrollTop = 0;
+  $("#ficha").scrollTop = misma ? altura : 0;
   $("#ficha").classList.add("abierta");
   $("#ficha").setAttribute("aria-hidden", "false");
   $("#velo").hidden = false;
+  ponerCapa();
   $("#cerrar-ficha").focus({ preventScroll: true });
 
   $("#boton-guardar").onclick = () => {
     if (!guardadas[id]) {
-      const copia = { ...o }; delete copia.texto; delete copia.empresas; delete copia._km;
+      const copia = { ...o }; delete copia.texto; delete copia.textoObra; delete copia.empresas; delete copia._km;
       guardadas[id] = { estado: "Oportunidad", nota: "", fecha: HOY, copia };
       guardar(); abrirFicha(id);
     }
@@ -511,10 +574,26 @@ function abrirFicha(id) {
 }
 window.abrirFicha = abrirFicha;
 
+// Ficha y hoja de filtros van por encima de la página: el fondo no se mueve y el botón «atrás» del móvil las cierra
+let capa = false;
+history.scrollRestoration = "manual";
+const hayCapa = () => $("#ficha").classList.contains("abierta") || $("#filtros").classList.contains("abierta");
+function ponerCapa() {
+  document.body.classList.add("con-capa");
+  if (!capa) { capa = true; history.pushState({ capa: true }, ""); }
+}
+function quitarCapa() {
+  if (hayCapa()) return;
+  document.body.classList.remove("con-capa");
+  if (capa) { capa = false; history.back(); }
+}
+window.addEventListener("popstate", () => { capa = false; cerrarFicha(); cerrarFiltros(); });
+
 function cerrarFicha() {
   $("#ficha").classList.remove("abierta");
   $("#ficha").setAttribute("aria-hidden", "true");
   if (!$("#filtros").classList.contains("abierta")) $("#velo").hidden = true;
+  quitarCapa();
 }
 $("#cerrar-ficha").addEventListener("click", cerrarFicha);
 $("#velo").addEventListener("click", () => { cerrarFicha(); cerrarFiltros(); });
@@ -531,7 +610,47 @@ function guardar(repintar = true) {
 function pintarContadorGuardadas() {
   const n = Object.keys(guardadas).length;
   $("#n-guardadas").hidden = !n;
-  $("#n-guardadas").textContent = n;
+  const avanzadas = Object.values(guardadas).filter((g) => g.sinVer).length;
+  $("#n-guardadas").textContent = avanzadas ? `${n} · ${avanzadas}↑` : n;
+  $("#n-guardadas").title = avanzadas ? `${avanzadas} con avances sin ver` : "";
+  $("#n-guardadas").classList.toggle("con-avances", !!avanzadas);
+}
+
+// Compara cada guardada con los datos de hoy y apunta lo que ha cambiado (fase, situación, ganadora, plazo)
+function cambios(antes, ahora) {
+  const c = [];
+  if (ahora.fase !== antes.fase) c.push(`Pasa de «${faseDe(antes)?.nombre || "sin fase"}» a «${faseDe(ahora)?.nombre || "sin fase"}»`);
+  else if (ahora.estado !== antes.estado) c.push(`Ahora: ${ESTADOS[ahora.estado] || ahora.estado}`);
+  if (ahora.adjudicataria && ahora.adjudicataria !== antes.adjudicataria)
+    c.push(esPersona(ahora.adjudicataria) ? "Ganada por un autónomo" : `Ganada por ${ahora.adjudicataria}` + (ahora.importe_adj != null ? ` (${eurosCorto(ahora.importe_adj)})` : ""));
+  if (ahora.plazo && ahora.plazo !== antes.plazo && ahora.estado === "PUB") c.push(`Nuevo plazo de ofertas: ${plazoTexto(ahora.plazo)}`);
+  return c.join(". ");
+}
+async function revisarGuardadas() {
+  const ids = Object.keys(guardadas);
+  if (!ids.length) return;
+  const faltan = () => ids.filter((id) => !datos.porId.has(id));
+  let resto = {};
+  try {
+    // las que ya no están entre las vivas: o están en ejecución o han terminado / se han anulado
+    if (faltan().length) { await cargarEjecucion(); aplicar(); }
+    if (faltan().length) resto = (await bajar("resto", clave)).obras;
+  } catch { /* sin conexión: se queda la copia guardada y se mira otro día */ }
+  let hay = false;
+  for (const id of ids) {
+    const g = guardadas[id], r = resto[id];
+    if (!g) continue; // quitada mientras se descargaba
+    const hoy = datos.porId.get(id) || (r && r[0] ? { ...g.copia, fase: r[0], estado: r[1], fecha_adj: r[2] ?? g.copia.fecha_adj } : null);
+    if (!hoy) continue;
+    const texto = cambios(g.copia, hoy);
+    if (!texto) continue;
+    (g.avances ||= []).unshift({ fecha: HOY, texto });
+    g.sinVer = true;
+    g.copia = { ...hoy };
+    for (const c of ["texto", "textoObra", "empresas", "_km"]) delete g.copia[c];
+    hay = true;
+  }
+  if (hay) guardar();
 }
 let estadoGuardadas = null;
 function pintarGuardadas() {
@@ -542,7 +661,7 @@ function pintarGuardadas() {
   }).join("");
   $("#estados-guardadas").hidden = !todas.length;
   const lista = todas.filter(([, g]) => !estadoGuardadas || g.estado === estadoGuardadas)
-    .sort((a, b) => (b[1].fecha || "").localeCompare(a[1].fecha || ""));
+    .sort((a, b) => !!b[1].sinVer - !!a[1].sinVer || (b[1].fecha || "").localeCompare(a[1].fecha || ""));
   $("#guardadas").innerHTML = lista.map(([id, g]) => tarjeta(datos.porId.get(id) || g.copia, false, g)).join("");
   $("#sin-guardadas").hidden = todas.length > 0;
 }
@@ -555,7 +674,7 @@ $("#estados-guardadas").addEventListener("click", (e) => {
 async function cargarEjecucion() {
   if (datos.ejecucionCargada) return;
   $("#resumen").textContent = "Descargando las obras en ejecución…";
-  try { await cargar("ejecucion", clave); datos.ejecucionCargada = true; pintarTipos(); }
+  try { await cargar("ejecucion", clave); datos.ejecucionCargada = true; pintarTipos(); pintarTemas(); }
   catch { $("#resumen").textContent = "No se han podido descargar las obras en ejecución."; }
 }
 
@@ -572,6 +691,13 @@ $("#tipos").addEventListener("click", (e) => {
   if (filtro.tipos.has(k) && filtro.tipos.size > 1) filtro.tipos.delete(k); else filtro.tipos.add(k);
   pintarTipos(); aplicar();
 });
+$("#temas").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  const k = b.dataset.tema;
+  if (!filtro.temas.delete(k)) filtro.temas.add(k);
+  pintarTemas(); aplicar();
+});
+$("#ver-via").addEventListener("change", (e) => { filtro.via = e.target.checked; aplicar(); });
 function elegirUno(sel, attr, cb) {
   $(sel).addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
@@ -605,17 +731,54 @@ $("#q").addEventListener("input", (e) => {
     });
     if (!filtro.q.length) filtro.q = "";
     aplicar();
+    if (vista === "guardadas") verVista("lista"); // se busca en todas las obras
+    window.scrollTo({ top: 0 });
   }, 180);
+});
+$("#q").addEventListener("keydown", (e) => { if (e.key === "Enter") e.target.blur(); }); // esconde el teclado
+// sugerencias de lugar propias: las del navegador (datalist) apenas funcionan en algunos móviles
+let nombresLugar = null;
+function sugerir(v) {
+  const n = norm(v), caja = $("#sugerencias");
+  $("#lugar-error").hidden = true;
+  if (nombresLugar?.total !== datos.lugares.size)
+    nombresLugar = { total: datos.lugares.size, lista: [...datos.lugares.keys()].sort((a, b) => a.localeCompare(b, "es")).map((k) => [k, " " + norm(k)]) };
+  const empiezan = [], contienen = [];
+  if (n) for (const [k, t] of nombresLugar.lista) {
+    if (t.startsWith(" " + n)) empiezan.push(k); else if (t.includes(" " + n)) contienen.push(k);
+  }
+  const exacto = (k) => (norm(k.replace(/\(.*/, "").replace(/^(Provincia|Isla) de /, "")) === n ? 0 : 1);
+  const zona = (k) => (/^(Provincia|Isla) de |\(comunidad\)$/.test(k) && !/ de .* \(/.test(k.replace(/\(comunidad\)$/, "")) ? 0 : 1);
+  contienen.sort((a, b) => zona(a) - zona(b)); // "zara": la provincia antes que los pueblos de Zaragoza
+  const lista = [...empiezan.slice(0, 5), ...contienen].sort((a, b) => exacto(a) - exacto(b)).slice(0, 7);
+  caja.innerHTML = lista.map((k) => `<button type="button" data-lugar="${esc(k)}">${esc(k)}</button>`).join("");
+  caja.hidden = !lista.length;
+}
+$("#lugar").addEventListener("input", (e) => sugerir(e.target.value));
+$("#lugar").addEventListener("keydown", (e) => { if (e.key === "Enter") e.target.blur(); });
+$("#lugar").addEventListener("blur", () => { $("#sugerencias").hidden = true; });
+$("#sugerencias").addEventListener("pointerdown", (e) => e.preventDefault()); // que el campo no pierda el foco antes de elegir
+$("#sugerencias").addEventListener("mousedown", (e) => e.preventDefault());
+$("#sugerencias").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  $("#lugar").value = b.dataset.lugar;
+  $("#lugar").dispatchEvent(new Event("change"));
+  $("#lugar").blur();
 });
 $("#lugar").addEventListener("change", (e) => {
   const v = e.target.value.trim();
+  $("#sugerencias").hidden = true;
   filtro.lugar = datos.lugares.get(v) || null;
   if (!filtro.lugar && v) {
     // escrito a mano: se busca el primero que empiece igual
     const n = norm(v);
-    const k = [...datos.lugares.keys()].find((x) => norm(x).startsWith(n));
+    const claves = [...datos.lugares.keys()];
+    const k = claves.find((x) => norm(x.replace(/\(.*/, "")) === n) || claves.find((x) => norm(x).startsWith(n))
+      || claves.find((x) => (" " + norm(x)).includes(" " + n));
     if (k) { filtro.lugar = datos.lugares.get(k); e.target.value = k; }
   }
+  $("#lugar-error").hidden = !v || !!filtro.lugar;
+  $("#lugar-error").textContent = `No encuentro «${v}» entre los lugares con obras: se muestra toda España.`;
   aplicar();
 });
 const numero = (s) => { const n = Number(String(s).replace(/[.\s€]/g, "").replace(",", ".")); return n > 0 ? n : null; };
@@ -627,12 +790,13 @@ $("#nuevas").addEventListener("change", (e) => { filtro.nuevas = e.target.checke
 $("#orden").addEventListener("change", (e) => { filtro.orden = e.target.value; aplicar(); });
 
 function borrarFiltros() {
-  Object.assign(filtro, { lugar: null, radio: 0, tipos: new Set(Object.keys(TIPOS)), impMin: null, impMax: null,
+  Object.assign(filtro, { lugar: null, radio: 0, tipos: new Set(Object.keys(TIPOS)), temas: new Set(), via: false, impMin: null, impMax: null,
     sinImporte: true, dias: 0, abiertas: false, nuevas: false, empresa: null });
   for (const s of ["#lugar", "#imp-min", "#imp-max"]) $(s).value = "";
-  $("#sin-importe").checked = true; $("#abiertas").checked = false; $("#nuevas").checked = false;
+  $("#lugar-error").hidden = true;
+  $("#ver-via").checked = false; $("#sin-importe").checked = true; $("#abiertas").checked = false; $("#nuevas").checked = false;
   for (const s of ["#radios", "#fechas"]) $$(s + " button").forEach((b, i) => b.classList.toggle("activa", i === 0));
-  pintarTipos(); aplicar();
+  pintarTipos(); pintarTemas(); aplicar();
 }
 $("#borrar-filtros").addEventListener("click", borrarFiltros);
 $("#borrar-filtros-movil").addEventListener("click", borrarFiltros);
@@ -649,12 +813,16 @@ for (const g of $$(".grupo")) {
     cerrarDesplegables(g);
     const abierto = g.classList.toggle("abierto");
     g.querySelector(".filtro-boton").setAttribute("aria-expanded", String(abierto));
-    if (abierto) g.querySelector("input:not([type=checkbox]), button:not(.filtro-boton)")?.focus({ preventScroll: true });
+    if (abierto && MOVIL.matches) g.scrollIntoView({ block: "nearest" }); // sin foco: saldría el teclado
+    else if (abierto) g.querySelector("input:not([type=checkbox]), button:not(.filtro-boton)")?.focus({ preventScroll: true });
   });
 }
-document.addEventListener("click", (e) => { if (!e.target.closest(".grupo")) cerrarDesplegables(); });
+// (composedPath: al marcar un tema se repinta la lista y el botón pulsado ya no está en la página)
+document.addEventListener("click", (e) => { if (!e.composedPath().some((x) => x.classList?.contains("grupo"))) cerrarDesplegables(); });
 
+const alturas = {};
 function verVista(v) {
+  alturas[vista] = window.scrollY;
   vista = v;
   for (const b of $$(".pestanas button")) b.classList.toggle("activa", b.dataset.vista === v);
   $("#vista-lista").hidden = v !== "lista";
@@ -666,6 +834,7 @@ function verVista(v) {
   if (v === "lista") pintarLista();
   if (v === "mapa") pintarMapa();
   if (v === "guardadas") pintarGuardadas();
+  window.scrollTo(0, v === "lista" ? alturas.lista || 0 : 0);
 }
 $(".pestanas").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) verVista(b.dataset.vista); });
 
@@ -674,9 +843,10 @@ $(".pestanas").addEventListener("click", (e) => { const b = e.target.closest("bu
 function cerrarFiltros() {
   $("#filtros").classList.remove("abierta"); document.body.classList.remove("con-filtros");
   if (!$("#ficha").classList.contains("abierta")) $("#velo").hidden = true;
+  quitarCapa();
 }
 $("#ver-filtros").addEventListener("click", () => {
-  $("#filtros").classList.add("abierta"); document.body.classList.add("con-filtros"); $("#velo").hidden = false;
+  $("#filtros").classList.add("abierta"); document.body.classList.add("con-filtros"); $("#velo").hidden = false; ponerCapa();
 });
 $("#cerrar-filtros").addEventListener("click", cerrarFiltros);
 $("#aplicar-filtros").addEventListener("click", () => { cerrarFiltros(); window.scrollTo({ top: 0 }); });
