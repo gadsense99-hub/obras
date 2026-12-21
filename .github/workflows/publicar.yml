@@ -1,0 +1,69 @@
+name: Publicar la web
+
+# Publica solo la web con los datos ya guardados, sin recoger obras (unos minutos).
+# La recogida diaria también la publica al terminar.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - "obras/web.py"
+      - "obras/temas.py"
+      - "scripts/web.sh"
+      - ".github/workflows/publicar.yml"
+  workflow_dispatch:         # botón "Run workflow" para lanzarlo a mano
+
+permissions:
+  contents: read             # solo lee la base guardada, no la cambia
+
+concurrency:
+  group: web                 # aparte de "datos": así nunca cancela una recogida que esté en cola
+  cancel-in-progress: false
+
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      hay: ${{ steps.web.outputs.hay }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Bajar la base de datos guardada
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/base.sh bajar
+      - name: Preparar la web privada (datos cifrados con WEB_CLAVE)
+        id: web
+        env:
+          WEB_CLAVE: ${{ secrets.WEB_CLAVE }}
+        run: |
+          if [ -z "$WEB_CLAVE" ] || [ ! -f data/obras.db ]; then
+            echo "Falta el secreto WEB_CLAVE o la base de datos: la web no se publica"
+            echo "hay=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          bash scripts/web.sh data/obras.db _site
+          echo "hay=si" >> "$GITHUB_OUTPUT"
+      - name: Subir la web
+        if: steps.web.outputs.hay == 'si'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  publicar:
+    needs: preparar
+    if: needs.preparar.outputs.hay == 'si'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - id: publicar
+        uses: actions/deploy-pages@v4
