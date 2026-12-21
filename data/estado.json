@@ -1,13 +1,13 @@
 {
-  "ultima_ejecucion": "2026-12-21T14:47:56Z",
-  "obras_total": 160957,
+  "ultima_ejecucion": "2026-12-21T20:26:33Z",
+  "obras_total": 160979,
   "obras_por_tipo": {
-    "autorizacion": 19806,
+    "autorizacion": 19812,
     "licencia": 5640,
     "menor": 35166,
-    "noticia": 807,
+    "noticia": 820,
     "obra": 60506,
-    "proyecto": 10942,
+    "proyecto": 10945,
     "reforma": 28090
   },
   "fuentes": {
@@ -52,7 +52,7 @@
       "fuente_actualizada": null
     },
     "bon": {
-      "ultimo_dato": "2026-12-18T00:00:00Z",
+      "ultimo_dato": "2026-12-21T00:00:00Z",
       "fuente_actualizada": null
     },
     "bopa": {
@@ -84,7 +84,7 @@
       "fuente_actualizada": null
     },
     "bopgi": {
-      "ultimo_dato": "2026-12-18T00:00:00Z",
+      "ultimo_dato": "2026-12-21T00:00:00Z",
       "fuente_actualizada": null
     },
     "bopgr": {
@@ -96,7 +96,7 @@
       "fuente_actualizada": null
     },
     "bopse": {
-      "ultimo_dato": "2026-12-18T00:00:00Z",
+      "ultimo_dato": "2026-12-21T00:00:00Z",
       "fuente_actualizada": null
     },
     "boptgn": {
@@ -148,7 +148,7 @@
       "fuente_actualizada": "2026-12-21T02:02:31Z"
     },
     "prensa": {
-      "ultimo_dato": "2026-12-21T14:21:32Z",
+      "ultimo_dato": "2026-12-21T19:34:31Z",
       "fuente_actualizada": null
     },
     "renovables": {
@@ -163,10 +163,7 @@
   "errores_hoy": [
     "bocant: <urlopen error timed out>",
     "bopa: <urlopen error timed out>",
-    "bon: <urlopen error timed out>",
-    "bopgi: BOP de Girona: no se encuentra el último boletín",
-    "bopse: <urlopen error timed out>",
-    "bopba: <urlopen error timed out>",
+    "bopba: <urlopen error [Errno -3] Temporary failure in name resolution>",
     "bopo: <urlopen error timed out>"
   ],
   "avisos": [
