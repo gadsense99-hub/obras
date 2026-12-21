@@ -1,11 +1,11 @@
 {
-  "ultima_ejecucion": "2026-12-21T20:26:33Z",
-  "obras_total": 160979,
+  "ultima_ejecucion": "2026-12-21T23:26:32Z",
+  "obras_total": 160983,
   "obras_por_tipo": {
     "autorizacion": 19812,
     "licencia": 5640,
     "menor": 35166,
-    "noticia": 820,
+    "noticia": 824,
     "obra": 60506,
     "proyecto": 10945,
     "reforma": 28090
@@ -148,7 +148,7 @@
       "fuente_actualizada": "2026-12-21T02:02:31Z"
     },
     "prensa": {
-      "ultimo_dato": "2026-12-21T19:34:31Z",
+      "ultimo_dato": "2026-12-21T21:05:24Z",
       "fuente_actualizada": null
     },
     "renovables": {
@@ -163,7 +163,8 @@
   "errores_hoy": [
     "bocant: <urlopen error timed out>",
     "bopa: <urlopen error timed out>",
-    "bopba: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "bon: <urlopen error timed out>",
+    "bopba: <urlopen error timed out>",
     "bopo: <urlopen error timed out>"
   ],
   "avisos": [
