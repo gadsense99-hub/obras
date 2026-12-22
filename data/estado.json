@@ -1,13 +1,13 @@
 {
-  "ultima_ejecucion": "2026-12-22T19:22:14Z",
-  "obras_total": 161346,
+  "ultima_ejecucion": "2026-12-22T22:48:52Z",
+  "obras_total": 162188,
   "obras_por_tipo": {
     "autorizacion": 19875,
     "licencia": 5640,
     "menor": 35335,
-    "noticia": 856,
-    "obra": 60561,
-    "proyecto": 10989,
+    "noticia": 858,
+    "obra": 61345,
+    "proyecto": 11045,
     "reforma": 28090
   },
   "fuentes": {
@@ -136,8 +136,8 @@
       "fuente_actualizada": null
     },
     "estatal": {
-      "ultimo_dato": "2026-12-14T19:09:30Z",
-      "fuente_actualizada": "2026-12-14T19:18:15Z"
+      "ultimo_dato": "2026-12-21T19:08:07Z",
+      "fuente_actualizada": "2026-12-22T20:10:33Z"
     },
     "madrid": {
       "ultimo_dato": "2026-11-30T00:00:00Z",
@@ -148,7 +148,7 @@
       "fuente_actualizada": "2026-12-22T02:10:46Z"
     },
     "prensa": {
-      "ultimo_dato": "2026-12-22T17:04:35Z",
+      "ultimo_dato": "2026-12-22T19:00:45Z",
       "fuente_actualizada": null
     },
     "renovables": {
@@ -161,23 +161,15 @@
     }
   },
   "errores_hoy": [
-    "bopv: <urlopen error timed out>",
     "bocant: <urlopen error timed out>",
     "bopa: <urlopen error timed out>",
     "bon: <urlopen error timed out>",
-    "bopgi: <urlopen error timed out>",
-    "bopgr: <urlopen error timed out>",
-    "bopco: <urlopen error timed out>",
     "bopba: <urlopen error timed out>",
-    "bopo: <urlopen error timed out>",
-    "estatal: <urlopen error [Errno 110] Connection timed out>",
-    "autonomicas: <urlopen error [Errno 110] Connection timed out>",
-    "menores: <urlopen error [Errno 110] Connection timed out>"
+    "bopo: <urlopen error timed out>"
   ],
   "avisos": [
     "No se ha podido leer la fuente «Boletín Oficial de Cantabria (proyectos privados y de los ayuntamientos)» desde el 2026-12-10.",
     "No se ha podido leer la fuente «Boletín Oficial del Principado de Asturias (proyectos privados y de los ayuntamientos)» desde el 2026-12-10.",
-    "La fuente «Plataforma de Contratación (Estado y ayuntamientos)» no publica nada nuevo desde el 2026-12-14.",
     "No se ha podido leer la fuente «Boletín Oficial da Provincia de Pontevedra (concellos: proyectos, licencias y planes)» desde el 2026-12-14."
   ]
 }
