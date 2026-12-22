@@ -1,11 +1,11 @@
 {
-  "ultima_ejecucion": "2026-12-22T14:27:14Z",
-  "obras_total": 161338,
+  "ultima_ejecucion": "2026-12-22T19:22:14Z",
+  "obras_total": 161346,
   "obras_por_tipo": {
     "autorizacion": 19875,
     "licencia": 5640,
     "menor": 35335,
-    "noticia": 848,
+    "noticia": 856,
     "obra": 60561,
     "proyecto": 10989,
     "reforma": 28090
@@ -148,7 +148,7 @@
       "fuente_actualizada": "2026-12-22T02:10:46Z"
     },
     "prensa": {
-      "ultimo_dato": "2026-12-22T13:40:23Z",
+      "ultimo_dato": "2026-12-22T17:04:35Z",
       "fuente_actualizada": null
     },
     "renovables": {
@@ -161,11 +161,18 @@
     }
   },
   "errores_hoy": [
+    "bopv: <urlopen error timed out>",
     "bocant: <urlopen error timed out>",
     "bopa: <urlopen error timed out>",
     "bon: <urlopen error timed out>",
+    "bopgi: <urlopen error timed out>",
+    "bopgr: <urlopen error timed out>",
+    "bopco: <urlopen error timed out>",
     "bopba: <urlopen error timed out>",
-    "bopo: <urlopen error timed out>"
+    "bopo: <urlopen error timed out>",
+    "estatal: <urlopen error [Errno 110] Connection timed out>",
+    "autonomicas: <urlopen error [Errno 110] Connection timed out>",
+    "menores: <urlopen error [Errno 110] Connection timed out>"
   ],
   "avisos": [
     "No se ha podido leer la fuente «Boletín Oficial de Cantabria (proyectos privados y de los ayuntamientos)» desde el 2026-12-10.",
