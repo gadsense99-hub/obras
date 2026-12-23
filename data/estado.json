@@ -1,5 +1,5 @@
 {
-  "ultima_ejecucion": "2026-12-23T18:37:13Z",
+  "ultima_ejecucion": "2026-12-23T22:39:32Z",
   "obras_total": 162632,
   "obras_por_tipo": {
     "autorizacion": 19929,
@@ -161,11 +161,17 @@
     }
   },
   "errores_hoy": [
+    "madrid: HTTP Error 403: Forbidden",
+    "boe: no se ha podido leer ningún sumario del BOE",
+    "boa: <urlopen error timed out>",
     "bocant: <urlopen error timed out>",
     "bopa: <urlopen error timed out>",
     "bon: <urlopen error timed out>",
+    "bopgr: <urlopen error timed out>",
+    "bopco: <urlopen error timed out>",
     "bopba: <urlopen error timed out>",
     "bopo: <urlopen error timed out>",
+    "bopcs: <urlopen error timed out>",
     "bopbcn: El BOP de Barcelona no responde"
   ],
   "avisos": [
