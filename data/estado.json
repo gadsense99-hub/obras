@@ -1,11 +1,11 @@
 {
-  "ultima_ejecucion": "2026-12-23T14:44:54Z",
-  "obras_total": 162617,
+  "ultima_ejecucion": "2026-12-23T18:37:13Z",
+  "obras_total": 162632,
   "obras_por_tipo": {
     "autorizacion": 19929,
     "licencia": 5640,
     "menor": 35545,
-    "noticia": 893,
+    "noticia": 908,
     "obra": 61433,
     "proyecto": 11087,
     "reforma": 28090
@@ -148,7 +148,7 @@
       "fuente_actualizada": "2026-12-23T02:09:24Z"
     },
     "prensa": {
-      "ultimo_dato": "2026-12-23T13:39:00Z",
+      "ultimo_dato": "2026-12-23T18:13:10Z",
       "fuente_actualizada": null
     },
     "renovables": {
@@ -171,6 +171,7 @@
   "avisos": [
     "No se ha podido leer la fuente «Boletín Oficial de Cantabria (proyectos privados y de los ayuntamientos)» desde el 2026-12-10.",
     "No se ha podido leer la fuente «Boletín Oficial del Principado de Asturias (proyectos privados y de los ayuntamientos)» desde el 2026-12-10.",
+    "No se ha podido leer la fuente «Boletín Oficial de la Provincia de Badajoz (ayuntamientos: licencias de actividad, planes)» desde el 2026-12-20.",
     "No se ha podido leer la fuente «Boletín Oficial da Provincia de Pontevedra (concellos: proyectos, licencias y planes)» desde el 2026-12-14."
   ]
 }
