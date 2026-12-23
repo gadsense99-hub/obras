@@ -1,26 +1,26 @@
 {
-  "ultima_ejecucion": "2026-12-22T22:48:52Z",
-  "obras_total": 162188,
+  "ultima_ejecucion": "2026-12-23T14:44:54Z",
+  "obras_total": 162617,
   "obras_por_tipo": {
-    "autorizacion": 19875,
+    "autorizacion": 19929,
     "licencia": 5640,
-    "menor": 35335,
-    "noticia": 858,
-    "obra": 61345,
-    "proyecto": 11045,
+    "menor": 35545,
+    "noticia": 893,
+    "obra": 61433,
+    "proyecto": 11087,
     "reforma": 28090
   },
   "fuentes": {
     "autonomicas": {
-      "ultimo_dato": "2026-12-22T00:00:12Z",
-      "fuente_actualizada": "2026-12-22T02:00:42Z"
+      "ultimo_dato": "2026-12-23T01:00:10Z",
+      "fuente_actualizada": "2026-12-23T02:00:39Z"
     },
     "boa": {
-      "ultimo_dato": "2026-12-22T00:00:00Z",
+      "ultimo_dato": "2026-12-23T00:00:00Z",
       "fuente_actualizada": null
     },
     "boc": {
-      "ultimo_dato": "2026-12-22T00:00:00Z",
+      "ultimo_dato": "2026-12-23T00:00:00Z",
       "fuente_actualizada": null
     },
     "bocant": {
@@ -28,15 +28,15 @@
       "fuente_actualizada": null
     },
     "bocm": {
-      "ultimo_dato": "2026-12-22T00:00:00Z",
+      "ultimo_dato": "2026-12-23T00:00:00Z",
       "fuente_actualizada": null
     },
     "bocyl": {
-      "ultimo_dato": "2026-12-21T00:00:00Z",
+      "ultimo_dato": "2026-12-22T00:00:00Z",
       "fuente_actualizada": null
     },
     "boe": {
-      "ultimo_dato": "2026-12-22T00:00:00Z",
+      "ultimo_dato": "2026-12-23T00:00:00Z",
       "fuente_actualizada": null
     },
     "bog": {
@@ -48,7 +48,7 @@
       "fuente_actualizada": null
     },
     "boja": {
-      "ultimo_dato": "2026-12-22T00:00:00Z",
+      "ultimo_dato": "2026-12-23T00:00:00Z",
       "fuente_actualizada": null
     },
     "bon": {
@@ -68,7 +68,7 @@
       "fuente_actualizada": null
     },
     "bopcan": {
-      "ultimo_dato": "2026-12-18T00:00:00Z",
+      "ultimo_dato": "2026-12-23T00:00:00Z",
       "fuente_actualizada": null
     },
     "bopco": {
@@ -84,11 +84,11 @@
       "fuente_actualizada": null
     },
     "bopgi": {
-      "ultimo_dato": "2026-12-22T00:00:00Z",
+      "ultimo_dato": "2026-12-23T00:00:00Z",
       "fuente_actualizada": null
     },
     "bopgr": {
-      "ultimo_dato": "2026-12-22T00:00:00Z",
+      "ultimo_dato": "2026-12-23T00:00:00Z",
       "fuente_actualizada": null
     },
     "bopo": {
@@ -100,7 +100,7 @@
       "fuente_actualizada": null
     },
     "boptgn": {
-      "ultimo_dato": "2026-12-22T00:00:00Z",
+      "ultimo_dato": "2026-12-23T00:00:00Z",
       "fuente_actualizada": null
     },
     "bopv": {
@@ -116,23 +116,23 @@
       "fuente_actualizada": null
     },
     "docm": {
-      "ultimo_dato": "2026-12-22T00:00:00Z",
+      "ultimo_dato": "2026-12-23T00:00:00Z",
       "fuente_actualizada": null
     },
     "doe": {
-      "ultimo_dato": "2026-12-21T00:00:00Z",
+      "ultimo_dato": "2026-12-23T00:00:00Z",
       "fuente_actualizada": null
     },
     "dog": {
-      "ultimo_dato": "2026-12-22T00:00:00Z",
+      "ultimo_dato": "2026-12-23T00:00:00Z",
       "fuente_actualizada": null
     },
     "dogc": {
-      "ultimo_dato": "2026-12-22T00:00:00Z",
+      "ultimo_dato": "2026-12-23T00:00:00Z",
       "fuente_actualizada": null
     },
     "dogv": {
-      "ultimo_dato": "2026-12-22T00:00:00Z",
+      "ultimo_dato": "2026-12-23T00:00:00Z",
       "fuente_actualizada": null
     },
     "estatal": {
@@ -144,11 +144,11 @@
       "fuente_actualizada": null
     },
     "menores": {
-      "ultimo_dato": "2026-12-21T23:57:30Z",
-      "fuente_actualizada": "2026-12-22T02:10:46Z"
+      "ultimo_dato": "2026-12-23T01:17:37Z",
+      "fuente_actualizada": "2026-12-23T02:09:24Z"
     },
     "prensa": {
-      "ultimo_dato": "2026-12-22T19:00:45Z",
+      "ultimo_dato": "2026-12-23T13:39:00Z",
       "fuente_actualizada": null
     },
     "renovables": {
@@ -165,7 +165,8 @@
     "bopa: <urlopen error timed out>",
     "bon: <urlopen error timed out>",
     "bopba: <urlopen error timed out>",
-    "bopo: <urlopen error timed out>"
+    "bopo: <urlopen error timed out>",
+    "bopbcn: El BOP de Barcelona no responde"
   ],
   "avisos": [
     "No se ha podido leer la fuente «Boletín Oficial de Cantabria (proyectos privados y de los ayuntamientos)» desde el 2026-12-10.",
