@@ -1,11 +1,11 @@
 {
-  "ultima_ejecucion": "2026-12-24T15:00:56Z",
-  "obras_total": 163349,
+  "ultima_ejecucion": "2026-12-24T18:37:42Z",
+  "obras_total": 163356,
   "obras_por_tipo": {
     "autorizacion": 19970,
     "licencia": 5640,
     "menor": 35732,
-    "noticia": 931,
+    "noticia": 938,
     "obra": 61837,
     "proyecto": 11149,
     "reforma": 28090
@@ -144,11 +144,11 @@
       "fuente_actualizada": null
     },
     "menores": {
-      "ultimo_dato": "2026-12-23T01:17:37Z",
+      "ultimo_dato": "2026-12-24T01:49:05Z",
       "fuente_actualizada": "2026-12-24T02:09:27Z"
     },
     "prensa": {
-      "ultimo_dato": "2026-12-24T12:55:12Z",
+      "ultimo_dato": "2026-12-24T17:25:00Z",
       "fuente_actualizada": null
     },
     "renovables": {
@@ -166,6 +166,7 @@
     "bon: <urlopen error timed out>",
     "bopba: <urlopen error timed out>",
     "bopo: <urlopen error timed out>",
+    "boptgn: <urlopen error [Errno 111] Connection refused>",
     "bopbcn: El BOP de Barcelona no responde"
   ],
   "avisos": [
