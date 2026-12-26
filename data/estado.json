@@ -1,11 +1,11 @@
 {
-  "ultima_ejecucion": "2026-12-26T13:28:44Z",
-  "obras_total": 163506,
+  "ultima_ejecucion": "2026-12-26T17:15:33Z",
+  "obras_total": 163509,
   "obras_por_tipo": {
     "autorizacion": 19974,
     "licencia": 5640,
     "menor": 35787,
-    "noticia": 974,
+    "noticia": 977,
     "obra": 61879,
     "proyecto": 11162,
     "reforma": 28090
@@ -148,7 +148,7 @@
       "fuente_actualizada": "2026-12-26T02:04:15Z"
     },
     "prensa": {
-      "ultimo_dato": "2026-12-26T11:47:50Z",
+      "ultimo_dato": "2026-12-26T17:00:46Z",
       "fuente_actualizada": null
     },
     "renovables": {
@@ -161,6 +161,7 @@
     }
   },
   "errores_hoy": [
+    "bocm: <urlopen error timed out>",
     "bocant: <urlopen error timed out>",
     "bopa: <urlopen error timed out>",
     "bon: <urlopen error timed out>",
