@@ -1,13 +1,13 @@
 {
-  "ultima_ejecucion": "2026-12-29T18:47:04Z",
-  "obras_total": 164390,
+  "ultima_ejecucion": "2026-12-29T22:54:42Z",
+  "obras_total": 164570,
   "obras_por_tipo": {
     "autorizacion": 20069,
     "licencia": 5640,
     "menor": 36206,
-    "noticia": 1085,
-    "obra": 62049,
-    "proyecto": 11251,
+    "noticia": 1086,
+    "obra": 62214,
+    "proyecto": 11265,
     "reforma": 28090
   },
   "fuentes": {
@@ -136,8 +136,8 @@
       "fuente_actualizada": null
     },
     "estatal": {
-      "ultimo_dato": "2026-12-28T19:03:00Z",
-      "fuente_actualizada": "2026-12-28T19:13:08Z"
+      "ultimo_dato": "2026-12-29T19:06:01Z",
+      "fuente_actualizada": "2026-12-29T19:14:06Z"
     },
     "madrid": {
       "ultimo_dato": "2026-11-30T00:00:00Z",
@@ -148,7 +148,7 @@
       "fuente_actualizada": "2026-12-29T02:15:36Z"
     },
     "prensa": {
-      "ultimo_dato": "2026-12-29T17:55:55Z",
+      "ultimo_dato": "2026-12-29T21:01:06Z",
       "fuente_actualizada": null
     },
     "renovables": {
