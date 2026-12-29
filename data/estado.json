@@ -1,19 +1,19 @@
 {
-  "ultima_ejecucion": "2026-12-29T01:58:05Z",
-  "obras_total": 163949,
+  "ultima_ejecucion": "2026-12-29T15:15:29Z",
+  "obras_total": 164381,
   "obras_por_tipo": {
-    "autorizacion": 20042,
+    "autorizacion": 20069,
     "licencia": 5640,
-    "menor": 35916,
-    "noticia": 1047,
-    "obra": 62005,
-    "proyecto": 11209,
+    "menor": 36206,
+    "noticia": 1076,
+    "obra": 62049,
+    "proyecto": 11251,
     "reforma": 28090
   },
   "fuentes": {
     "autonomicas": {
-      "ultimo_dato": "2026-12-28T00:00:08Z",
-      "fuente_actualizada": "2026-12-28T02:00:30Z"
+      "ultimo_dato": "2026-12-29T01:00:02Z",
+      "fuente_actualizada": "2026-12-29T02:00:36Z"
     },
     "boa": {
       "ultimo_dato": "2026-12-29T00:00:00Z",
@@ -28,11 +28,11 @@
       "fuente_actualizada": null
     },
     "bocm": {
-      "ultimo_dato": "2026-12-28T00:00:00Z",
+      "ultimo_dato": "2026-12-29T00:00:00Z",
       "fuente_actualizada": null
     },
     "bocyl": {
-      "ultimo_dato": "2026-12-24T00:00:00Z",
+      "ultimo_dato": "2026-12-28T00:00:00Z",
       "fuente_actualizada": null
     },
     "boe": {
@@ -44,7 +44,7 @@
       "fuente_actualizada": null
     },
     "boib": {
-      "ultimo_dato": "2026-12-19T00:00:00Z",
+      "ultimo_dato": "2026-12-29T00:00:00Z",
       "fuente_actualizada": null
     },
     "boja": {
@@ -64,7 +64,7 @@
       "fuente_actualizada": null
     },
     "bopbcn": {
-      "ultimo_dato": "2026-12-28T00:00:00Z",
+      "ultimo_dato": "2026-12-29T00:00:00Z",
       "fuente_actualizada": null
     },
     "bopcan": {
@@ -88,7 +88,7 @@
       "fuente_actualizada": null
     },
     "bopgr": {
-      "ultimo_dato": "2026-12-28T00:00:00Z",
+      "ultimo_dato": "2026-12-29T00:00:00Z",
       "fuente_actualizada": null
     },
     "bopo": {
@@ -96,7 +96,7 @@
       "fuente_actualizada": null
     },
     "bopse": {
-      "ultimo_dato": "2026-12-28T00:00:00Z",
+      "ultimo_dato": "2026-12-29T00:00:00Z",
       "fuente_actualizada": null
     },
     "boptgn": {
@@ -104,7 +104,7 @@
       "fuente_actualizada": null
     },
     "bopv": {
-      "ultimo_dato": "2026-12-18T00:00:00Z",
+      "ultimo_dato": "2026-12-29T00:00:00Z",
       "fuente_actualizada": null
     },
     "botha": {
@@ -120,7 +120,7 @@
       "fuente_actualizada": null
     },
     "doe": {
-      "ultimo_dato": "2026-12-28T00:00:00Z",
+      "ultimo_dato": "2026-12-29T00:00:00Z",
       "fuente_actualizada": null
     },
     "dog": {
@@ -132,7 +132,7 @@
       "fuente_actualizada": null
     },
     "dogv": {
-      "ultimo_dato": "2026-12-28T00:00:00Z",
+      "ultimo_dato": "2026-12-29T00:00:00Z",
       "fuente_actualizada": null
     },
     "estatal": {
@@ -144,11 +144,11 @@
       "fuente_actualizada": null
     },
     "menores": {
-      "ultimo_dato": "2026-12-28T01:15:26Z",
-      "fuente_actualizada": "2026-12-28T02:04:58Z"
+      "ultimo_dato": "2026-12-29T00:02:30Z",
+      "fuente_actualizada": "2026-12-29T02:15:36Z"
     },
     "prensa": {
-      "ultimo_dato": "2026-12-28T23:59:18Z",
+      "ultimo_dato": "2026-12-29T14:45:02Z",
       "fuente_actualizada": null
     },
     "renovables": {
@@ -161,17 +161,11 @@
     }
   },
   "errores_hoy": [
-    "madrid: HTTP Error 403: Forbidden",
-    "boe: no se ha podido leer ningún sumario del BOE",
     "bocant: <urlopen error timed out>",
     "bopa: <urlopen error timed out>",
     "bon: <urlopen error timed out>",
-    "bopse: <urlopen error timed out>",
-    "bopgr: <urlopen error timed out>",
-    "bopco: <urlopen error timed out>",
     "bopba: <urlopen error timed out>",
-    "bopo: <urlopen error timed out>",
-    "bopcs: <urlopen error timed out>"
+    "bopo: <urlopen error timed out>"
   ],
   "avisos": [
     "No se ha podido leer la fuente «Boletín Oficial de Cantabria (proyectos privados y de los ayuntamientos)» desde el 2026-12-10.",
